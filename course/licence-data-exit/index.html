@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>许可证、数据与退出 | AI 入门课</title>
+<meta content="「能用」和「能用下去」是两回事。许可允许不允许商用、数据会不会留存、停用时能不能带走，决定了今天的选择会不会变成明天的锁定。" name="description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="https://learn.specul.com/course/licence-data-exit/" rel="canonical"/>
+<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
+<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="许可证、数据与退出 | AI 入门课" property="og:title"/>
+<meta content="「能用」和「能用下去」是两回事。许可允许不允许商用、数据会不会留存、停用时能不能带走，决定了今天的选择会不会变成明天的锁定。" property="og:description"/>
+<meta content="https://learn.specul.com/course/licence-data-exit/" property="og:url"/>
+<link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
+<link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
+<script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
+<style>
+:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+*{box-sizing:border-box}
+.course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
+.crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
+.crumb a{color:var(--ink-mid)}
+.course-hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}
+.kicker{font-size:13px;color:var(--cyan);letter-spacing:.08em;margin-bottom:8px}
+.course-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.22;margin:0 0 12px;font-weight:600;color:var(--ink)}
+.deck{color:var(--ink-mid);font-size:var(--fs-sm);max-width:74ch;margin:0 0 16px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px}
+.meta-pill{border:1px solid var(--line);background:var(--bg-panel);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink-mid)}
+.meta-pill b{color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:30px;align-items:start}
+.article{min-width:0}
+.chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
+.ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
+.ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
+.ch-body p:last-child{margin-bottom:0}
+.ch-visual{margin-top:16px;border-left:3px solid var(--brand-line);background:var(--brand-soft);padding:11px 14px;border-radius:0 10px 10px 0}
+.ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
+.ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
+.ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
+.mis-grid{display:grid;gap:12px}
+.mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mis>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:var(--fs-xs);line-height:1.7}
+.mis>div b{display:block;margin-bottom:5px;color:var(--ink)}
+.mis-no{background:var(--stop-soft)}
+.mis-yes{background:var(--brand-soft)}
+.mis p{margin:0;color:var(--ink-mid)}
+.summary-box{border:1px solid var(--cyan);background:var(--bg-panel);border-radius:14px;padding:18px 20px}
+.summary-box ul{margin:0;padding-left:20px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.8}
+.src-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.src-list li{border-bottom:1px solid var(--line);padding-bottom:9px}
+.src-list a{font-size:var(--fs-xs);color:var(--cyan)}
+.src-list small{display:block;color:var(--ink-dim);font-size:12px;margin-top:2px}
+.quiz{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:13px 16px;margin-bottom:9px}
+.quiz summary{cursor:pointer;font-size:var(--fs-xs);color:var(--ink);line-height:1.6}
+.quiz p{font-size:var(--fs-xs);color:var(--ink-mid);line-height:1.75;margin:10px 0 4px}
+.quiz small{font-size:12px;color:var(--cyan)}
+.lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.lesson-nav a{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:14px 16px;text-decoration:none}
+.lesson-nav a:hover{border-color:var(--brand-line)}
+.lesson-nav span{display:block;font-size:12px;color:var(--ink-dim);margin-bottom:5px}
+.lesson-nav b{font-size:var(--fs-xs);color:var(--ink);font-weight:600}
+.lesson-nav .next{text-align:right}
+.rail{position:sticky;top:18px;display:grid;gap:14px}
+.rail-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:16px}
+.rail-card h3{font-size:13px;letter-spacing:.04em;color:var(--ink-dim);margin:0 0 10px;font-weight:600}
+.rail-card ol,.rail-card ul{list-style:none;padding:0;margin:0}
+.rail-card ol li,.rail-card ul li{font-size:var(--fs-xs);color:var(--ink-mid);line-height:1.65;margin-bottom:9px;padding-left:16px;position:relative}
+.rail-card ol li:before{content:counter(list-item,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--cyan);font-family:ui-monospace,monospace;font-size:11px}
+.rail-card ul li:before{content:"·";position:absolute;left:3px;top:0;color:var(--brand)}
+.rail-card ul li small{display:block;color:var(--ink-dim);font-size:12px;margin-top:2px}
+.rail-card.toc a{display:flex;gap:9px;align-items:baseline;color:var(--ink-mid);font-size:var(--fs-xs);margin-bottom:9px;text-decoration:none}
+.rail-card.toc a:hover{color:var(--cyan)}
+.rail-card.toc i{font-style:normal;color:var(--ink-dim);font-family:ui-monospace,monospace;font-size:11px}
+.rail-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--cyan);border-radius:10px;background:var(--brand-soft);color:var(--ink);font-size:var(--fs-xs);padding:11px 14px;text-decoration:none}
+.mark-btn{display:block;width:100%;border:1px solid var(--brand-line);border-radius:10px;background:var(--bg-panel);color:var(--ink);font-size:var(--fs-xs);padding:11px 14px;cursor:pointer}
+.mark-btn.done{border-color:var(--cyan);background:var(--brand-soft)}
+.progress{height:6px;border-radius:999px;background:var(--bg-inset);overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:var(--brand);width:0}
+.progress-label{font-size:12px;color:var(--ink-dim)}
+.note-bar{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:20px}
+.home-hero{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
+.home-hero h1{font-size:clamp(30px,5vw,46px);line-height:1.18;margin:0 0 12px;color:var(--ink)}
+.home-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:11px 16px;min-width:110px}
+.stat b{display:block;font-size:20px;color:var(--ink);font-weight:600}
+.stat span{font-size:12px;color:var(--ink-dim)}
+.stage-block{margin-bottom:34px}
+.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
+.stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
+.stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
+.lesson-card:hover{border-color:var(--brand-line)}
+.lesson-card .ln{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.lesson-card h3{font-size:var(--fs-sm);margin:6px 0 7px;color:var(--ink);font-weight:600}
+.lesson-card p{font-size:var(--fs-xs);color:var(--ink-mid);line-height:1.65;margin:0}
+.lesson-card .tags{font-size:12px;color:var(--ink-dim);margin-top:9px}
+.lesson-card .tick{position:absolute;right:14px;top:14px;color:var(--cyan);font-size:14px;display:none}
+.lesson-card.done .tick{display:block}
+.route-line{font-size:var(--fs-xs);color:var(--ink-dim);margin-top:12px;line-height:1.9}
+.route-line a{color:var(--cyan);margin-right:12px}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rail .toc{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .course-wrap{padding:18px 14px 76px}
+  .course-hero h1{font-size:26px}
+  .home-hero h1{font-size:30px}
+  .deck{font-size:14px}
+  .chapter{padding:16px 15px}
+  .chapter h2{font-size:17px}
+  .ch-body p{font-size:14px;line-height:1.75}
+  .mis{grid-template-columns:1fr;gap:8px}
+  .rail{grid-template-columns:1fr}
+  .lesson-grid{grid-template-columns:1fr}
+  .lesson-nav{grid-template-columns:1fr}
+  .lesson-nav .next{text-align:left}
+}
+</style>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+
+<!-- SPECUL:HEADER:END -->
+<main id="main">
+<div class="course-wrap">
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">选得对</span><span data-en="">Choosing well</span> / 第 21 课</div>
+  <section class="course-hero">
+    <div class="kicker">选得对 · 第 21 课</div>
+    <h1><span data-zh="">许可证、数据与退出</span><span data-en="">Licence, data and exit</span></h1>
+    <p class="deck"><span data-zh="">「能用」和「能用下去」是两回事。许可允许不允许商用、数据会不会留存、停用时能不能带走，决定了今天的选择会不会变成明天的锁定。</span><span data-en="">“Works” and “works long term” are different. Whether the licence allows your use, whether data is retained and whether you can leave decide if today&#39;s choice becomes tomorrow&#39;s lock-in.</span></p>
+    <div class="meta-row">
+      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+      <span class="meta-pill"><span data-zh="">选得对</span><span data-en="">Choosing well</span></span>
+      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+    </div>
+  </section>
+  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="layout">
+    <article class="article">
+      
+    <section class="chapter" id="s0">
+      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">许可决定能不能用</span><span data-en="">The licence decides whether you may use it</span></h2></header>
+      <div class="ch-body"><p><span data-zh="">先分清你看的是哪份文本：模型权重的许可、代码的许可、还是服务条款。三者可以完全不同。看到「开源」两个字，不等于任意用途都没问题。</span><span data-en="">First identify which text you are reading: the weights licence, the code licence or the service terms. They can differ completely. “Open source” does not mean every use is permitted.</span></p><p><span data-zh="">重点看商用是否允许、是否有使用规模门槛、是否要求署名、衍生模型能否改名字。看不懂就找原文，不要靠转述。</span><span data-en="">Check commercial use, any scale thresholds, attribution requirements and whether derivatives may keep the name. Read the original text when in doubt, not a summary.</span></p></div>
+      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三份文件图标：权重许可、代码许可、服务条款，各自通向不同判断。</span><span data-en="">Three documents: weights licence, code licence, service terms, each leading to a different judgement.</span></p><code><span data-zh="">开源 ≠ 任意使用</span><span data-en="">open ≠ unrestricted</span></code></div>
+    </section>
+    <section class="chapter" id="s1">
+      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">数据决定敢不敢用</span><span data-en="">Data decides whether you dare use it</span></h2></header>
+      <div class="ch-body"><p><span data-zh="">把资料发给一个服务前，问四件事：会不会被留存、会不会用于训练、存储在哪里、谁能访问。合同、客户信息和个人资料尤其要看清。</span><span data-en="">Before sending material to a service, ask four things: will it be retained, used for training, where is it stored and who can access it? Contracts, customer records and personal data deserve extra care.</span></p><p><span data-zh="">本地方案数据不出网，但也要管好机器、账号和备份。数据不出网不等于没有外带路径。</span><span data-en="">Local hosting keeps data off the network, but machines, accounts and backups still need managing. No network transfer does not mean no export path.</span></p></div>
+      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一份文档进入服务后被分成处理、留存、训练、访问四条路径。</span><span data-en="">A document enters a service and splits into processing, retention, training and access paths.</span></p><code><span data-zh="">留存 / 训练 / 地域 / 访问</span><span data-en="">retain / train / region / access</span></code></div>
+    </section>
+    <section class="chapter" id="s2">
+      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">退出决定能不能走</span><span data-en="">Exit decides whether you can leave</span></h2></header>
+      <div class="ch-body"><p><span data-zh="">停用时要能拿走三样：原始数据、你写的提示与配置、以及积累的评测记录。缺一样，迁移就要从头来。</span><span data-en="">When leaving, you need to take three things: original data, prompts and configuration, and accumulated evaluation records. Miss one and migration starts from zero.</span></p><p><span data-zh="">还要评估格式是否通用、接口是否标准、替代方案要改多少代码。这些在工作顺畅时没人关心，在需要退出时决定命运。</span><span data-en="">Also assess whether formats are portable, interfaces standard and how much code a replacement would require. Nobody cares while things work; at exit time these decide your options.</span></p></div>
+      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个退出箱子装着三件行李：数据、提示、评测。</span><span data-en="">An exit box holds three items: data, prompts, evaluations.</span></p><code><span data-zh="">数据 + 配置 + 评测 = 可迁移</span><span data-en="">data + config + evals = portable</span></code></div>
+    </section>
+    <section class="chapter" id="s3">
+      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">锁定是怎么形成的</span><span data-en="">How lock-in forms</span></h2></header>
+      <div class="ch-body"><p><span data-zh="">锁定很少来自单一原因。通常是私有格式、提示与业务耦合、团队习惯了某个界面、评测记录只在该平台上有，几样叠在一起。</span><span data-en="">Lock-in rarely has one cause. Proprietary formats, prompts entangled with business logic, a team used to one interface and evaluation records that exist only on that platform pile up.</span></p><p><span data-zh="">降低锁定的办法是在采用之初就做两件小事：把提示和配置存成纯文本，把每次评测结果导出到本地。</span><span data-en="">Reduce it with two small habits at adoption time: store prompts and configuration as plain text, and export every evaluation result locally.</span></p></div>
+      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">几根绳子缠住一个产品，两根被剪断。</span><span data-en="">Several ropes bind a product; two are cut.</span></p><code><span data-zh="">小习惯，降低大锁定</span><span data-en="">small habits, less lock-in</span></code></div>
+    </section>
+    <section class="chapter" id="s4">
+      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">一个最小退出方案</span><span data-en="">A minimal exit plan</span></h2></header>
+      <div class="ch-body"><p><span data-zh="">写清楚三行就够：数据存在哪里、多久导出一次、换方案时先跑哪组验收题。把它放进项目文档，而不是留在某人脑子里。</span><span data-en="">Three lines are enough: where data lives, how often it is exported and which acceptance set to run first when switching. Put it in the project docs, not in someone&#39;s head.</span></p><p><span data-zh="">再定一个触发条件：价格变化、模型下线、条款变更到什么程度就启动退出。没有触发条件的退出方案只是愿望。</span><span data-en="">Add a trigger: what level of price change, model retirement or terms change starts the exit. A plan without a trigger is a wish.</span></p></div>
+      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张三行退出卡，下方一个触发条件按钮。</span><span data-en="">A three-line exit card with a trigger button below.</span></p><code><span data-zh="">能走，才敢留下</span><span data-en="">able to leave makes staying safe</span></code></div>
+    </section>
+    <section class="chapter" id="s5">
+      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">从条款回到选择</span><span data-en="">From terms back to choice</span></h2></header>
+      <div class="ch-body"><p><span data-zh="">能力、边界、成本、许可、退出，五样都齐了，才有资格谈「选哪个」。下一课把它们放进一张判断表。</span><span data-en="">Only when capability, boundaries, cost, licence and exit are all on the table can you ask “which one”. Next, put them into a single decision sheet.</span></p><p><span data-zh="">别让演示替你做完这五项检查。演示只回答其中一小部分。</span><span data-en="">Do not let a demo do these five checks for you. It answers only a small part of them.</span></p></div>
+      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">五张卡片汇入一张判断表。</span><span data-en="">Five cards merge into one decision sheet.</span></p><code><span data-zh="">下一课：API 还是本地：一张判断表</span><span data-en="">Next: API or local, a decision sheet</span></code></div>
+    </section>
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
+      <div class="mis-grid"><div class="mis">
+    <div class="mis-no"><b>× <span data-zh="">模型开源，商用就没有限制。</span><span data-en="">An open model has no commercial restrictions.</span></b></div>
+    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">要看具体许可条款，可能有用途、规模或署名要求。</span><span data-en="">Read the licence; there may be use, scale or attribution requirements.</span></p></div>
+  </div><div class="mis">
+    <div class="mis-no"><b>× <span data-zh="">本地部署，数据就一定安全。</span><span data-en="">Local deployment guarantees data safety.</span></b></div>
+    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">数据不出网只是少一条路径，账号、备份和外带同样要管。</span><span data-en="">No network transfer removes one path; accounts, backups and exports still need control.</span></p></div>
+  </div><div class="mis">
+    <div class="mis-no"><b>× <span data-zh="">以后真要换再想退出办法。</span><span data-en="">We will figure out exit when we need it.</span></b></div>
+    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">到那时数据格式和提示往往已经耦合，成本最高。退出方案要在采用时就写。</span><span data-en="">By then formats and prompts are entangled and the cost is highest. Write the exit plan at adoption.</span></p></div>
+  </div></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
+      <div class="summary-box"><ul><li>权重许可、代码许可、服务条款是三份不同文本。</li><li>数据要看留存、训练、地域与访问。</li><li>数据、配置、评测能带走，退出才可控。</li></ul></div>
+      
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
+      <ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E4%BF%9D%E6%8A%A4%E8%87%AA%E5%B7%B1%E7%9A%84%E6%95%B0%E6%8D%AE/"><span data-zh="">指南：怎么保护自己的数据</span><span data-en="">Guide: protecting your data</span></a></li><li><a href="https://learn.specul.com/term/%E9%80%80%E5%87%BA%E6%88%90%E6%9C%AC/"><span data-zh="">术语：退出成本</span><span data-en="">Term: exit cost</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
+      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">站内术语：许可证</span><span data-en="">Internal term: licence</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E4%BF%9D%E6%8A%A4%E8%87%AA%E5%B7%B1%E7%9A%84%E6%95%B0%E6%8D%AE/" rel="noopener"><span data-zh="">站内指南：怎么保护自己的数据</span><span data-en="">Internal guide: protecting your data</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E9%80%80%E5%87%BA%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：退出成本</span><span data-en="">Internal term: exit cost</span></a><small>学 AI · internal</small></li></ul>
+      <div class="lesson-nav">
+    <a href="../cost-and-latency/"><span>← 上一课</span><b>跑起来以后看成本与延迟</b></a>
+    <a class="next" href="../api-or-local/"><span>下一课 →</span><b>API 还是本地：一张判断表</b></a>
+  </div>
+    </article>
+    <aside class="rail">
+      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清许可、数据留存与退出方式各自要看什么。</span><span data-en="">State what to check for licence, data retention and exit.</span></li><li><span data-zh="">区分权重许可与服务条款。</span><span data-en="">Distinguish a weights licence from service terms.</span></li><li><span data-zh="">为一次采用写出最小退出方案。</span><span data-en="">Write a minimal exit plan for an adoption.</span></li></ol></div>
+      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">许可证</span><span data-en="">Licence</span></a><small><span data-zh="">规定你能用模型做什么、不能做什么的法律文本。</span><span data-en="">The legal text defining what you may and may not do with a model.</span></small></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E4%BF%9D%E6%8A%A4%E8%87%AA%E5%B7%B1%E7%9A%84%E6%95%B0%E6%8D%AE/" rel="noopener"><span data-zh="">怎么保护自己的数据</span><span data-en="">Protecting your data</span></a><small><span data-zh="">关于输入、留存与外带的实践要点。</span><span data-en="">Practical points on input, retention and export.</span></small></li><li><a href="https://learn.specul.com/term/%E6%95%B0%E6%8D%AE%E9%A9%BB%E7%95%99/" rel="noopener"><span data-zh="">数据驻留</span><span data-en="">Data residency</span></a><small><span data-zh="">数据被存储和处理在哪个地区。</span><span data-en="">Where data is stored and processed.</span></small></li><li><a href="https://learn.specul.com/term/%E9%80%80%E5%87%BA%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">退出成本</span><span data-en="">Exit cost</span></a><small><span data-zh="">换掉当前方案需要付出的代价。</span><span data-en="">The price of moving away from the current choice.</span></small></li></ul></div>
+      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">许可决定能不能用</span><span data-en="">The licence decides whether you may use it</span></a><a href="#s1"><i>02</i><span data-zh="">数据决定敢不敢用</span><span data-en="">Data decides whether you dare use it</span></a><a href="#s2"><i>03</i><span data-zh="">退出决定能不能走</span><span data-en="">Exit decides whether you can leave</span></a><a href="#s3"><i>04</i><span data-zh="">锁定是怎么形成的</span><span data-en="">How lock-in forms</span></a><a href="#s4"><i>05</i><span data-zh="">一个最小退出方案</span><span data-en="">A minimal exit plan</span></a><a href="#s5"><i>06</i><span data-zh="">从条款回到选择</span><span data-en="">From terms back to choice</span></a></div>
+      <button class="mark-btn" type="button" data-mark="L21">标记为已学完</button>
+      <div class="rail-card">
+        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+        <div class="progress"><i data-progress></i></div>
+        <div class="progress-label" data-progress-label>0 / 24</div>
+        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+
+<!-- SPECUL:TABBAR:END -->
+<script>
+(function(){
+  var root=document.documentElement;
+  var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  function setAttr(sel,attr,prefix){
+    document.querySelectorAll(sel).forEach(function(el){
+      var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
+      if(v!==null) el.setAttribute(attr,v);
+    });
+  }
+  function applyUi(){
+    var en=root.dataset.lang==='en';
+    if(lb){lb.textContent=en?'中':'EN';lb.title=en?'Switch to Chinese':'切换到英文';lb.setAttribute('aria-label',lb.title);}
+    if(tb){
+      var light=root.dataset.theme==='light';
+      tb.textContent=light?'☀':'☾';
+      tb.title=en?(light?'Switch to dark theme':'Switch to light theme'):(light?'切换到深色':'切换到浅色');
+      tb.setAttribute('aria-label',tb.title);
+    }
+    setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
+    setAttr('[data-ui-title-zh]','title','data-ui-title');
+  }
+  if(lb) lb.addEventListener('click',function(e){
+    e.preventDefault();
+    var next=root.dataset.lang==='en'?'zh':'en';
+    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
+    try{localStorage.setItem('specul-lang',next)}catch(_){}
+    applyUi();
+  });
+  if(tb) tb.addEventListener('click',function(){
+    var light=root.dataset.theme==='light';
+    if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';
+    try{localStorage.setItem('specul-theme',light?'dark':'light')}catch(_){}
+    applyUi();
+  });
+  var KEY='specul-course-done';
+  function done(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return []}}
+  function paint(){
+    var d=done();
+    document.querySelectorAll('[data-done-id]').forEach(function(el){
+      el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
+    });
+    document.querySelectorAll('[data-progress]').forEach(function(el){
+      el.style.width=(d.length/24*100)+'%';
+    });
+    document.querySelectorAll('[data-progress-label]').forEach(function(el){
+      el.textContent=d.length+' / 24';
+    });
+    document.querySelectorAll('[data-mark]').forEach(function(btn){
+      var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
+      btn.classList.toggle('done',on);
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+    });
+  }
+  document.querySelectorAll('[data-mark]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-mark'), d=done(), i=d.indexOf(id);
+      if(i>=0) d.splice(i,1); else d.push(id);
+      try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}
+      paint();
+    });
+  });
+  window.addEventListener('storage',paint);
+  applyUi();paint();
+})();
+</script>
+</body>
+</html>
