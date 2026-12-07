@@ -259,6 +259,50 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 /* 全屏时控件贴底、字幕更大 */
 .player:fullscreen .caption{font-size:clamp(13px,2vw,17px)}
 .player:fullscreen .player-bar{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ===== 开场 / 结尾：蒲公英精灵飘散动画 ===== */
+.fx{position:absolute;inset:0;z-index:5;display:none;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 44%,#3b3168 0%,#1d1a44 55%,#0a0820 100%)}
+.fx.is-on{display:block}
+.fx .fx-sky{position:absolute;inset:0;background:linear-gradient(170deg,#8fd3ff 0%,#cdeaff 44%,#fff3d6 100%);opacity:0}
+/* 蒲公英本体：花瓣 + 笑脸 + 茎 */
+.floret{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 50%}
+.floret .petal{position:absolute;left:-8px;top:-52px;width:16px;height:46px;border-radius:50% 50% 46% 46%;
+  background:linear-gradient(to bottom,#efb8ff 0%,#c79af5 45%,#9bc7ff 100%);
+  box-shadow:0 0 8px rgba(199,154,245,.35);transform-origin:8px 52px;will-change:transform,opacity}
+.floret .face{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff8e8,#f6e3b8);box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.floret .eye{position:absolute;top:19px;width:9px;height:11px;border-bottom:3px solid #4a3b6e;border-radius:0 0 9px 9px}
+.floret .eye.l{left:10px}.floret .eye.r{right:10px}
+.floret .smile{position:absolute;top:23px;left:50%;width:15px;height:9px;transform:translateX(-50%);
+  border-bottom:3px solid #4a3b6e;border-radius:0 0 12px 12px}
+.floret .cheek{position:absolute;top:28px;width:7px;height:4px;border-radius:50%;background:#f5a9c0;opacity:.75}
+.floret .cheek.l{left:4px}.floret .cheek.r{right:4px}
+.floret .stem{position:absolute;left:-3px;top:22px;width:6px;height:120px;border-radius:6px;
+  background:linear-gradient(#2f5f8a,#1d3d63);transform-origin:50% 0;clip-path:polygon(42% 0,58% 0,60% 100%,40% 100%)}
+/* 飘散的种子（花瓣化身），由 JS 逐帧定位 */
+.fx .seed{position:absolute;left:50%;top:50%;width:15px;height:42px;border-radius:50% 50% 46% 46%;
+  background:linear-gradient(to bottom,#efb8ff,#c79af5 48%,#9bc7ff);opacity:0;will-change:transform,opacity}
+/* 结尾品牌字 */
+.fx .brandcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;white-space:nowrap}
+.fx .brandcard{max-width:94%}
+.fx .brandcard .cn{font-size:clamp(20px,3.4vw,32px);font-weight:900;letter-spacing:.1em;color:#fff;line-height:1.25;
+  text-shadow:0 3px 18px rgba(155,199,255,.65),0 0 40px rgba(199,154,245,.5)}
+.fx .brandcard .url{margin-top:10px;font-size:clamp(13px,2vw,17px);font-weight:700;letter-spacing:.18em;color:#9bc7ff}
+.fx .brandcard .tag{margin-top:12px;font-size:clamp(10px,1.4vw,12px);color:#e6dcff;opacity:.85;letter-spacing:.03em}
+/* 结尾页按语言只显示一种品牌名，避免中英叠加溢出 */
+.fx .brandcard [data-en]{display:none}
+html[data-lang="en"] .fx .brandcard [data-en]{display:inline}
+html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
+.fx .fin-seed{position:absolute;left:50%;top:50%;font-size:15px;opacity:0;will-change:transform,opacity}
+@media (max-width:620px){
+  .floret{transform-origin:50% 50%}
+  .floret .petal{width:12px;height:34px;left:-6px;top:-40px;transform-origin:6px 40px}
+  .floret .face{width:40px;height:40px;left:-20px;top:-20px}
+  .floret .eye{top:15px;width:7px;height:9px}.floret .eye.l{left:8px}.floret .eye.r{right:8px}
+  .floret .smile{top:19px;width:12px;height:7px}.floret .cheek{top:22px;width:6px;height:3px}
+  .floret .stem{height:74px}
+  .fx .seed{width:12px;height:34px}
+}
 
 </style>
 </head>
@@ -346,6 +390,20 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 
 <section class="lesson is-on" data-panel="1" aria-label="Lesson 1">
 <div class="player"><div class="stage" title="点击画面切换倍速">
+<div class="fx intro" data-fx="intro" aria-hidden="true">
+<div class="fx-sky" data-fx-sky></div>
+<div class="floret" data-floret><div data-petals></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
+<div data-seeds></div>
+</div>
+<div class="fx outro" data-fx="outro" aria-hidden="true">
+<div class="fx-sky" data-fx-sky></div>
+<div data-fin-seeds></div>
+<div class="brandcard" data-brandcard>
+<div class="cn"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></div>
+<div class="url">specul.com</div>
+<div class="tag"><span data-zh>把复杂的 AI，讲成简单的话</span><span data-en>AI, made simple</span></div>
+</div>
+</div>
 <div class="scene-tag"><span data-zh>进门 · Token</span><span data-en>Getting in · Token</span></div>
 <div class="scene-n">01 / 06</div>
 
@@ -453,6 +511,20 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 
 <section class="lesson" data-panel="2" aria-label="Lesson 2">
 <div class="player"><div class="stage" title="点击画面切换倍速">
+<div class="fx intro" data-fx="intro" aria-hidden="true">
+<div class="fx-sky" data-fx-sky></div>
+<div class="floret" data-floret><div data-petals></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
+<div data-seeds></div>
+</div>
+<div class="fx outro" data-fx="outro" aria-hidden="true">
+<div class="fx-sky" data-fx-sky></div>
+<div data-fin-seeds></div>
+<div class="brandcard" data-brandcard>
+<div class="cn"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></div>
+<div class="url">specul.com</div>
+<div class="tag"><span data-zh>把复杂的 AI，讲成简单的话</span><span data-en>AI, made simple</span></div>
+</div>
+</div>
 <div class="scene-tag"><span data-zh>进门 · 上下文窗口</span><span data-en>Getting in · Context window</span></div>
 <div class="scene-n">01 / 07</div>
 
@@ -626,6 +698,51 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
   var voiceOn=true;
   var durations=null;
   var RATES=[1,1.25,1.5,2,0.75];
+  var INTRO=6.5, OUTRO=5.8;
+  var AC=null, introBuf=null, outroBuf=null, musicSrc=null, musicGain=null;
+  // 程序化合成开场/结尾音乐：轻柔钢片琴 + 回声，无外部音频文件
+  function renderTune(notes,dur){
+    var sr=22050,off=new OfflineAudioContext(1,Math.ceil(sr*dur),sr);
+    var delay=off.createDelay();delay.delayTime.value=.26;
+    var fb=off.createGain();fb.gain.value=.24;
+    var wet=off.createGain();wet.gain.value=.34;
+    delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(off.destination);
+    notes.forEach(function(n){
+      var osc=off.createOscillator(),g=off.createGain();
+      osc.type='triangle';osc.frequency.value=n[0];
+      g.gain.setValueAtTime(.0001,n[1]);
+      g.gain.linearRampToValueAtTime(n[3]||.14,n[1]+.035);
+      g.gain.exponentialRampToValueAtTime(.0001,n[1]+n[2]);
+      osc.connect(g);g.connect(off.destination);g.connect(delay);
+      osc.start(n[1]);osc.stop(n[1]+n[2]+.05);
+    });
+    return off.startRendering();
+  }
+  function initMusic(){
+    try{
+      AC=new (window.AudioContext||window.webkitAudioContext)();
+      musicGain=AC.createGain();musicGain.gain.value=.8;musicGain.connect(AC.destination);
+      var intro=[[523.25,0,1.3,.11],[659.25,.42,1.3,.11],[783.99,.84,1.5,.12],[1046.5,1.3,1.7,.13],
+                 [783.99,2.1,1.2,.1],[659.25,2.5,1.2,.1],[880,2.95,1.4,.11],[1046.5,3.4,1.6,.12],
+                 [1318.5,4.15,1.8,.1],[1046.5,4.6,1.8,.09],[1318.5,5.3,1.2,.07]];
+      var outro=[[1046.5,0,1.4,.1],[880,.5,1.4,.1],[783.99,1.05,1.5,.11],[659.25,1.6,1.6,.11],
+                 [523.25,2.2,3.2,.12],[659.25,2.45,3.1,.1],[783.99,2.7,3,.1],[1046.5,4.1,1.5,.08]];
+      renderTune(intro,INTRO).then(function(b){introBuf=b;});
+      renderTune(outro,OUTRO).then(function(b){outroBuf=b;});
+    }catch(e){AC=null;}
+  }
+  function stopMusic(){if(musicSrc){try{musicSrc.onended=null;musicSrc.stop();}catch(e){}musicSrc=null;}}
+  function playMusic(kind,off,rate,isPlaying){
+    if(!AC||!isPlaying)return;
+    var buf=kind==='intro'?introBuf:outroBuf;
+    if(!buf)return;
+    stopMusic();
+    musicSrc=AC.createBufferSource();musicSrc.buffer=buf;
+    musicSrc.playbackRate.value=rate||1;
+    musicSrc.connect(musicGain);
+    try{var p=AC.resume();if(p&&p.catch)p.catch(function(){});}catch(e){}
+    try{musicSrc.start(0,Math.max(0,Math.min(off||0,buf.duration-.05)));}catch(e){}
+  }
   var FALLBACK={
     '1':{zh:[8.952,14.52,13.392,8.064,14.016,7.752],en:[9.696,15.384,14.736,9,14.448,7.92]},
     '2':{zh:[9.264,11.04,10.896,8.136,12.312,6.408,9.12],en:[9.12,11.688,10.896,7.632,12.6,6.144,8.616]}
@@ -652,12 +769,26 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
     var toastEl=panel.querySelector('[data-toast]');
     var timeline=[],total=0,t=0,sceneIdx=0,playing=false,dragging=false,rateIdx=0,last=0,raf=null,gen=0;
 
+    var fxIntro=panel.querySelector('[data-fx="intro"]'),fxOutro=panel.querySelector('[data-fx="outro"]');
+    var petalsWrap=fxIntro.querySelector('[data-petals]'),seedsWrap=fxIntro.querySelector('[data-seeds]');
+    var finSeedsWrap=fxOutro.querySelector('[data-fin-seeds]'),brandcard=fxOutro.querySelector('[data-brandcard]');
+    var floret=fxIntro.querySelector('[data-floret]'),introSky=fxIntro.querySelector('[data-fx-sky]'),outroSky=fxOutro.querySelector('[data-fx-sky]');
+    var PETALS=24,SEEDS=18,FIN=14;
+    for(var q=0;q<PETALS;q++){var e=document.createElement('i');e.className='petal';petalsWrap.appendChild(e);}
+    var petals=[].slice.call(petalsWrap.children);
+    for(var q=0;q<SEEDS;q++){var e=document.createElement('i');e.className='seed';seedsWrap.appendChild(e);}
+    var seeds=[].slice.call(seedsWrap.children);
+    var finSeeds=[];
+    for(var q=0;q<FIN;q++){var e=document.createElement('i');e.className='fin-seed';e.textContent=['✨','🌸','💫','⭐'][q%4];finSeedsWrap.appendChild(e);finSeeds.push(e);}
+    function clamp01(x){return x<0?0:x>1?1:x;}
+    function ease(x){return 1-Math.pow(1-clamp01(x),3);}
+
     dotsWrap.innerHTML='';
     scenes.forEach(function(_,i){
       var b=document.createElement('button');
-      b.className='dot'+(i===0?' on':'');
+      b.className='dot';
       b.type='button';b.title='第 '+(i+1)+' 段';
-      b.addEventListener('click',function(){seek(timeline[i].start);if(toastEl)toast(toastEl,'第 '+(i+1)+' 段');});
+      b.addEventListener('click',function(){seek(timeline[i+1].start);if(toastEl)toast(toastEl,'第 '+(i+1)+' 段');});
       dotsWrap.appendChild(b);
     });
     var dots=[].slice.call(dotsWrap.children);
@@ -665,28 +796,82 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
     function build(){
       var arr=((durations&&durations[key])||FALLBACK[key])[lang()]||[];
       timeline=[];var acc=0;
-      arr.forEach(function(d,i){timeline.push({i:i,start:acc,end:acc+d,d:d});acc+=d;});
+      timeline.push({type:'intro',start:0,end:INTRO,d:INTRO});acc=INTRO;
+      arr.forEach(function(d,i){timeline.push({type:'scene',i:i,start:acc,end:acc+d,d:d});acc+=d;});
+      timeline.push({type:'outro',start:acc,end:acc+OUTRO,d:OUTRO});acc+=OUTRO;
       total=acc;totalEl.textContent=fmt(total);
     }
     function findScene(time){
       for(var j=0;j<timeline.length;j++){if(time<timeline[j].end||j===timeline.length-1)return j;}
       return 0;
     }
+    // 逐帧绘制开场/结尾动画：完全由时间轴驱动，可拖动、可倍速、可暂停
+    function paintFx(type,off){
+      var fx=type==='intro'?fxIntro:fxOutro;
+      if(type==='intro'){
+        if(!playing&&off<0.35)off=1.5; // 静止时显示完整蒲公英作为封面
+        var bloom=clamp01(off/1.5),fade=clamp01((off-5.0)/1.5);
+        var sc=.62+.38*ease(bloom);
+        floret.style.transform='translate(-50%,-50%) scale('+sc+') rotate('+(Math.sin(bloom*4)*3)+'deg)';
+        floret.style.opacity=String(bloom*(1-clamp01((off-3.4)/1.1)));
+        petals.forEach(function(el,i){
+          var delay=(i%8)*.075+Math.floor(i/8)*.03;
+          var f=ease((off-1.6-delay)/2.3);
+          var ang=i*(360/PETALS)+f*50;
+          var rad=(1-bloom)*-26+f*(150+(i%5)*24); // 先绽放，再飞散
+          el.style.transform='rotate('+ang.toFixed(1)+'deg) translateY('+(-rad).toFixed(1)+'px) scale('+(1-f*.35).toFixed(2)+')';
+          el.style.opacity=String((1-f)*bloom);
+        });
+        seeds.forEach(function(el,i){
+          var f=ease((off-2.4-i*.12)/2.8);
+          var ang=(i*137)%360,rad=30+f*(190+(i%4)*40);
+          var x=Math.cos(ang*Math.PI/180)*rad+Math.sin(f*7+i)*18;
+          var y=Math.sin(ang*Math.PI/180)*rad-f*36;
+          el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+(f*220+i*30).toFixed(0)+'deg)';
+          el.style.opacity=String(Math.sin(clamp01(f)*Math.PI)*.9);
+        });
+        introSky.style.opacity=String(ease((off-5.1)/1.3));
+        fx.style.opacity=String(1-fade);
+      }else{
+        var gather=clamp01(off/2.2),show=clamp01((off-1.5)/1.4),outroFade=clamp01((off-4.5)/1.3);
+        outroSky.style.opacity='0';
+        finSeeds.forEach(function(el,i){
+          var ang=(i*137)%360,dist=230-gather*(205+(i%4)*22);
+          var x=Math.cos(ang*Math.PI/180)*dist,y=Math.sin(ang*Math.PI/180)*dist*.7;
+          el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+(gather*i*12).toFixed(0)+'deg)';
+          el.style.opacity=String(Math.sin(clamp01(gather)*Math.PI)*.85*(1-outroFade));
+        });
+        brandcard.style.opacity=String(show*(1-outroFade));
+        brandcard.style.transform='translate(-50%,-50%) scale('+(.86+.14*ease(show)).toFixed(3)+')';
+        fx.style.opacity=String(1-outroFade*.9);
+      }
+    }
     function setScene(i,offset){
       if(!timeline.length)return;
       i=Math.max(0,Math.min(timeline.length-1,i));
-      var changed=i!==sceneIdx;
+      var changed=i!==sceneIdx,seg=timeline[i];
       sceneIdx=i;
       if(changed){
-        scenes.forEach(function(el,n){el.classList.toggle('is-active',n===i);});
-        dots.forEach(function(el,n){el.classList.toggle('on',n===i);});
-        panel.querySelector('.scene-n').textContent=String(i+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+        fxIntro.classList.toggle('is-on',seg.type==='intro');
+        fxOutro.classList.toggle('is-on',seg.type==='outro');
+        scenes.forEach(function(el,n){el.classList.toggle('is-active',seg.type==='scene'&&n===seg.i);});
+        dots.forEach(function(el,n){el.classList.toggle('on',seg.type==='scene'&&n===seg.i);});
+        panel.querySelector('.scene-n').textContent=seg.type==='scene'
+          ? String(seg.i+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0')
+          : (seg.type==='intro'?'00':'✨')+' / '+String(scenes.length).padStart(2,'0');
       }
+      if(seg.type!=='scene'){
+        narrator.pause();gen++;
+        if(playing)playMusic(seg.type,offset||0,RATES[rateIdx],playing);
+        paintFx(seg.type,offset||0);
+        return;
+      }
+      stopMusic();
       if(voiceOn){
         gen++;
         var myGen=gen;
-        var src='audio/l'+key+'-s'+timeline[i].i+'-'+lang()+'.mp3';
-        var off=Math.max(0,Math.min(offset||0,timeline[i].d-0.08));
+        var src='audio/l'+key+'-s'+seg.i+'-'+lang()+'.mp3';
+        var off=Math.max(0,Math.min(offset||0,seg.d-0.08));
         narrator.pause();
         if(narrator.getAttribute('src')!==src)narrator.src=src;
         narrator.playbackRate=RATES[rateIdx];
@@ -705,6 +890,8 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
       fill.style.width=pct+'%';knob.style.left=pct+'%';
       seekEl.setAttribute('aria-valuenow',String(Math.floor(t)));
       seekEl.setAttribute('aria-valuemax',String(Math.floor(total)));
+      var seg=timeline[sceneIdx];
+      if(seg&&seg.type!=='scene')paintFx(seg.type,t-seg.start);
     }
     function loop(ts){
       if(!playing)return;
@@ -723,12 +910,12 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
       if(playing)return;
       if(t>=total-0.1){t=0;sceneIdx=-1;setScene(0,0);}
       playing=true;last=0;playBtn.textContent='❚❚';
-      if(voiceOn)setScene(sceneIdx,t-timeline[sceneIdx].start);
+      setScene(sceneIdx,t-timeline[sceneIdx].start);
       raf=requestAnimationFrame(loop);
     }
     function pause(){
       playing=false;cancelAnimationFrame(raf);raf=null;
-      narrator.pause();playBtn.textContent='▶';
+      narrator.pause();stopMusic();playBtn.textContent='▶';
     }
     function seek(time){
       t=Math.max(0,Math.min(total,time));
@@ -739,6 +926,7 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
     function cycleRate(){
       rateIdx=(rateIdx+1)%RATES.length;
       narrator.playbackRate=RATES[rateIdx];
+      if(musicSrc)musicSrc.playbackRate=RATES[rateIdx];
       rateBtn.textContent=RATES[rateIdx]+'×';
       if(toastEl)toast(toastEl,'倍速 '+RATES[rateIdx]+'×');
     }
@@ -788,6 +976,8 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 
     build();setScene(0,0);render();
     state[key]={play:play,pause:pause,toggle:function(){playing?pause():play();},seek:seek,time:function(){return t;},toast:function(m){if(toastEl)toast(toastEl,m);},relang:relang};
+    // 首次交互后激活音频上下文（浏览器自动播放策略）
+    if(!AC)initMusic();
   }
 
 
