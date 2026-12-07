@@ -450,8 +450,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
           try{narrator.currentTime=off;}catch(e){}
           if(playing){var p=narrator.play();if(p&&p.catch)p.catch(function(){});}
         };
-        if(narrator.readyState>=1)apply();
-        else narrator.addEventListener('loadedmetadata',apply,{once:true});
+        if(narrator.readyState>=3)apply();
+        else narrator.addEventListener('canplay',apply,{once:true});
       }
     }
     function render(){
