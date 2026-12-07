@@ -110,6 +110,24 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 .next{max-width:800px;margin:26px auto 60px;display:flex;justify-content:flex-end}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:620px){.scene{padding:34px 20px 60px}.split2{grid-template-columns:1fr}.nav-links{display:none}}
+.player{position:relative;max-width:800px;margin:0 auto}
+.player .stage{cursor:pointer}
+.player:fullscreen{background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:20px}
+.player:fullscreen .stage{width:100%;max-width:none;height:calc(100vh - 110px);aspect-ratio:auto}
+.player:fullscreen .player-bar{max-width:none}
+.player-bar{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pbtn{background:var(--bg-panel);border:1px solid var(--line-mid);color:var(--ink);border-radius:8px;min-width:36px;height:34px;cursor:pointer;font-size:13px;padding:0 8px}
+.pbtn:hover{border-color:var(--brand-line)}
+.pbtn.main{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-on);font-size:15px;min-width:44px}
+.ptime{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-dim);min-width:42px;text-align:center}
+.seek{flex:1;min-width:130px;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek-track{position:relative;width:100%;height:5px;border-radius:3px;background:var(--bg-inset);border:1px solid var(--line)}
+.seek-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cyan);border-radius:3px}
+.seek-knob{position:absolute;left:0;top:50%;width:11px;height:11px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.seek:hover .seek-track{height:7px}
+.toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:6px 15px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6;white-space:nowrap}
+.toast.show{opacity:1}
+.player-bar .dots{margin-left:auto}
 </style>
 </head>
 <body>
@@ -139,7 +157,7 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 </div>
 
 <section class="lesson is-on" data-panel="1" aria-label="Lesson 1">
-<div class="stage">
+<div class="player"><div class="stage" title="点击画面切换倍速">
 <div class="scene-tag"><span data-zh>进门 · Token</span><span data-en>Getting in · Token</span></div>
 <div class="scene-n">01 / 06</div>
 
@@ -212,13 +230,19 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 </div>
 </div>
 
-<div class="ctrl">
-<button class="btn main" data-act="play" type="button"><span data-zh>播放</span><span data-en>Play</span></button>
-<button class="btn" data-act="voice" type="button"><span data-zh>语音：开</span><span data-en>Voice: on</span></button>
-<button class="btn" data-act="prev" type="button">←</button>
-<button class="btn" data-act="next" type="button">→</button>
-<span class="time" data-time>01 / 06</span>
+<div class="player-bar">
+<button class="pbtn main" data-act="play" type="button" title="播放 / 暂停">▶</button>
+<button class="pbtn" data-act="back" type="button" title="回退 5 秒">↶5</button>
+<button class="pbtn" data-act="fwd" type="button" title="快进 5 秒">5↷</button>
+<span class="ptime" data-cur>00:00</span>
+<div class="seek" data-seek role="slider" tabindex="0" aria-label="播放进度"><div class="seek-track"><div class="seek-fill" data-fill></div><div class="seek-knob" data-knob></div></div></div>
+<span class="ptime" data-total>01:06</span>
+<button class="pbtn" data-act="rate" type="button" title="倍速">1×</button>
+<button class="pbtn" data-act="voice" type="button" title="语音开关">🔊</button>
+<button class="pbtn" data-act="full" type="button" title="全屏">⛶</button>
 <div class="dots" data-dots></div>
+</div>
+<div class="toast" data-toast></div>
 </div>
 <div class="note">
 <h3><span data-zh>这一节在讲什么</span><span data-en>What this lesson covers</span></h3>
@@ -234,7 +258,7 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 </section>
 
 <section class="lesson" data-panel="2" aria-label="Lesson 2">
-<div class="stage">
+<div class="player"><div class="stage" title="点击画面切换倍速">
 <div class="scene-tag"><span data-zh>进门 · 上下文窗口</span><span data-en>Getting in · Context window</span></div>
 <div class="scene-n">01 / 07</div>
 
@@ -312,13 +336,19 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 </div>
 </div>
 
-<div class="ctrl">
-<button class="btn main" data-act="play" type="button"><span data-zh>播放</span><span data-en>Play</span></button>
-<button class="btn" data-act="voice" type="button"><span data-zh>语音：开</span><span data-en>Voice: on</span></button>
-<button class="btn" data-act="prev" type="button">←</button>
-<button class="btn" data-act="next" type="button">→</button>
-<span class="time" data-time>01 / 07</span>
+<div class="player-bar">
+<button class="pbtn main" data-act="play" type="button" title="播放 / 暂停">▶</button>
+<button class="pbtn" data-act="back" type="button" title="回退 5 秒">↶5</button>
+<button class="pbtn" data-act="fwd" type="button" title="快进 5 秒">5↷</button>
+<span class="ptime" data-cur>00:00</span>
+<div class="seek" data-seek role="slider" tabindex="0" aria-label="播放进度"><div class="seek-track"><div class="seek-fill" data-fill></div><div class="seek-knob" data-knob></div></div></div>
+<span class="ptime" data-total>01:07</span>
+<button class="pbtn" data-act="rate" type="button" title="倍速">1×</button>
+<button class="pbtn" data-act="voice" type="button" title="语音开关">🔊</button>
+<button class="pbtn" data-act="full" type="button" title="全屏">⛶</button>
 <div class="dots" data-dots></div>
+</div>
+<div class="toast" data-toast></div>
 </div>
 <div class="note">
 <h3><span data-zh>这一节在讲什么</span><span data-en>What this lesson covers</span></h3>
@@ -345,8 +375,180 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <script>
 (function(){
   var root=document.documentElement;
+  var narrator=document.getElementById('narrator');
   var langBtn=document.getElementById('langBtn');
   var themeBtn=document.getElementById('themeBtn');
+  var voiceOn=true;
+  var durations=null;
+  var RATES=[1,1.25,1.5,2,0.75];
+  var FALLBACK={
+    '1':{zh:[8.952,14.52,13.392,8.064,14.016,7.752],en:[9.696,15.384,14.736,9,14.448,7.92]},
+    '2':{zh:[9.264,11.04,10.896,8.136,12.312,6.408,9.12],en:[9.12,11.688,10.896,7.632,12.6,6.144,8.616]}
+  };
+  var state={};
+  function lang(){return root.getAttribute('data-lang')==='en'?'en':'zh';}
+  function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  function toast(el,msg){el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1100);}
+
+  function initLesson(panel){
+    var key=panel.getAttribute('data-panel');
+    var scenes=[].slice.call(panel.querySelectorAll('.scene'));
+    var player=panel.querySelector('.player');
+    var stage=panel.querySelector('.stage');
+    var playBtn=panel.querySelector('[data-act="play"]');
+    var rateBtn=panel.querySelector('[data-act="rate"]');
+    var voiceBtn=panel.querySelector('[data-act="voice"]');
+    var seekEl=panel.querySelector('[data-seek]');
+    var fill=panel.querySelector('[data-fill]');
+    var knob=panel.querySelector('[data-knob]');
+    var curEl=panel.querySelector('[data-cur]');
+    var totalEl=panel.querySelector('[data-total]');
+    var dotsWrap=panel.querySelector('[data-dots]');
+    var toastEl=panel.querySelector('[data-toast]');
+    var timeline=[],total=0,t=0,sceneIdx=0,playing=false,dragging=false,rateIdx=0,last=0,raf=null,gen=0;
+
+    dotsWrap.innerHTML='';
+    scenes.forEach(function(_,i){
+      var b=document.createElement('button');
+      b.className='dot'+(i===0?' on':'');
+      b.type='button';b.title='第 '+(i+1)+' 段';
+      b.addEventListener('click',function(){seek(timeline[i].start);if(toastEl)toast(toastEl,'第 '+(i+1)+' 段');});
+      dotsWrap.appendChild(b);
+    });
+    var dots=[].slice.call(dotsWrap.children);
+
+    function build(){
+      var arr=((durations&&durations[key])||FALLBACK[key])[lang()]||[];
+      timeline=[];var acc=0;
+      arr.forEach(function(d,i){timeline.push({i:i,start:acc,end:acc+d,d:d});acc+=d;});
+      total=acc;totalEl.textContent=fmt(total);
+    }
+    function findScene(time){
+      for(var j=0;j<timeline.length;j++){if(time<timeline[j].end||j===timeline.length-1)return j;}
+      return 0;
+    }
+    function setScene(i,offset){
+      if(!timeline.length)return;
+      i=Math.max(0,Math.min(timeline.length-1,i));
+      var changed=i!==sceneIdx;
+      sceneIdx=i;
+      if(changed){
+        scenes.forEach(function(el,n){el.classList.toggle('is-active',n===i);});
+        dots.forEach(function(el,n){el.classList.toggle('on',n===i);});
+        panel.querySelector('.scene-n').textContent=String(i+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+      }
+      if(voiceOn){
+        gen++;
+        var myGen=gen;
+        var src='audio/l'+key+'-s'+timeline[i].i+'-'+lang()+'.mp3';
+        var off=Math.max(0,Math.min(offset||0,timeline[i].d-0.08));
+        narrator.pause();
+        if(narrator.getAttribute('src')!==src)narrator.src=src;
+        narrator.playbackRate=RATES[rateIdx];
+        var apply=function(){
+          if(myGen!==gen)return;
+          try{narrator.currentTime=off;}catch(e){}
+          if(playing){var p=narrator.play();if(p&&p.catch)p.catch(function(){});}
+        };
+        if(narrator.readyState>=1)apply();
+        else narrator.addEventListener('loadedmetadata',apply,{once:true});
+      }
+    }
+    function render(){
+      curEl.textContent=fmt(t);
+      var pct=total?Math.min(100,t/total*100):0;
+      fill.style.width=pct+'%';knob.style.left=pct+'%';
+      seekEl.setAttribute('aria-valuenow',String(Math.floor(t)));
+      seekEl.setAttribute('aria-valuemax',String(Math.floor(total)));
+    }
+    function loop(ts){
+      if(!playing)return;
+      if(!last)last=ts;
+      var dt=(ts-last)/1000;last=ts;
+      if(!dragging){
+        t+=dt*RATES[rateIdx];
+        if(t>=total){t=total;pause();render();return;}
+        var want=findScene(t);
+        if(want!==sceneIdx)setScene(want,t-timeline[want].start);
+        render();
+      }
+      raf=requestAnimationFrame(loop);
+    }
+    function play(){
+      if(playing)return;
+      if(t>=total-0.1){t=0;sceneIdx=-1;setScene(0,0);}
+      playing=true;last=0;playBtn.textContent='❚❚';
+      if(voiceOn)setScene(sceneIdx,t-timeline[sceneIdx].start);
+      raf=requestAnimationFrame(loop);
+    }
+    function pause(){
+      playing=false;cancelAnimationFrame(raf);raf=null;
+      narrator.pause();playBtn.textContent='▶';
+    }
+    function seek(time){
+      t=Math.max(0,Math.min(total,time));
+      var i=findScene(t);
+      setScene(i,t-timeline[i].start);
+      last=0;render();
+    }
+    function cycleRate(){
+      rateIdx=(rateIdx+1)%RATES.length;
+      narrator.playbackRate=RATES[rateIdx];
+      rateBtn.textContent=RATES[rateIdx]+'×';
+      if(toastEl)toast(toastEl,'倍速 '+RATES[rateIdx]+'×');
+    }
+    function setVoice(){
+      voiceOn=!voiceOn;
+      voiceBtn.textContent=voiceOn?'🔊':'🔇';
+      if(!voiceOn)narrator.pause();
+      else if(playing)setScene(sceneIdx,t-timeline[sceneIdx].start);
+      if(toastEl)toast(toastEl,voiceOn?'语音开':'语音关');
+    }
+    function full(){
+      if(document.fullscreenElement)document.exitFullscreen();
+      else if(player.requestFullscreen)player.requestFullscreen();
+    }
+    function relang(){
+      var off=timeline.length?t-timeline[sceneIdx].start:0;
+      var i=sceneIdx;
+      build();sceneIdx=-1;
+      setScene(Math.min(i,timeline.length-1),off);render();
+    }
+    function seekFromEvent(e){
+      var r=seekEl.getBoundingClientRect();
+      var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+      return Math.max(0,Math.min(1,x/r.width))*total;
+    }
+    seekEl.addEventListener('pointerdown',function(e){
+      dragging=true;narrator.pause();
+      if(seekEl.setPointerCapture)seekEl.setPointerCapture(e.pointerId);
+      t=seekFromEvent(e);render();
+    });
+    seekEl.addEventListener('pointermove',function(e){if(dragging){t=seekFromEvent(e);render();}});
+    seekEl.addEventListener('pointerup',function(e){
+      if(!dragging)return;
+      dragging=false;t=seekFromEvent(e);seek(t);last=0;
+    });
+    seekEl.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();seek(t+5);}
+      if(e.key==='ArrowLeft'){e.preventDefault();seek(t-5);}
+    });
+    playBtn.addEventListener('click',function(){playing?pause():play();});
+    panel.querySelector('[data-act="back"]').addEventListener('click',function(){seek(t-5);if(toastEl)toast(toastEl,'回退 5 秒');});
+    panel.querySelector('[data-act="fwd"]').addEventListener('click',function(){seek(t+5);if(toastEl)toast(toastEl,'快进 5 秒');});
+    rateBtn.addEventListener('click',cycleRate);
+    stage.addEventListener('click',cycleRate);
+    voiceBtn.addEventListener('click',setVoice);
+    panel.querySelector('[data-act="full"]').addEventListener('click',full);
+
+    build();setScene(0,0);render();
+    state[key]={play:play,pause:pause,toggle:function(){playing?pause():play();},seek:seek,time:function(){return t;},toast:function(m){if(toastEl)toast(toastEl,m);},relang:relang};
+  }
+
+  var lessons=[].slice.call(document.querySelectorAll('.lesson'));
+  lessons.forEach(initLesson);
+  fetch('durations.json').then(function(r){return r.json();}).then(function(j){durations=j;Object.keys(state).forEach(function(k){state[k].relang();});}).catch(function(){});
+
   langBtn.addEventListener('click',function(){
     var en=root.getAttribute('data-lang')==='en';
     root.setAttribute('data-lang',en?'zh':'en');
@@ -354,109 +556,13 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
     langBtn.textContent=en?'EN':'中';
     document.title=en?'AI primer on screen: from one sentence to one decision | Learn AI':'AI 入门动画课 · 样章 | 学 AI';
     var p=document.querySelector('.lesson.is-on');
-    var s=state[p.getAttribute('data-panel')];
-    if(s&&s.timer&&voiceOn) speak(p.getAttribute('data-panel'),s.i,function(){s.step(1);});
+    if(p)state[p.getAttribute('data-panel')].relang();
   });
   themeBtn.addEventListener('click',function(){
     var light=root.getAttribute('data-theme')==='light';
     root.setAttribute('data-theme',light?'dark':'light');
     themeBtn.textContent=light?'☾':'☀';
   });
-
-  var narrator=document.getElementById('narrator');
-  var voiceOn=true;
-  var lessons=[].slice.call(document.querySelectorAll('.lesson'));
-  var state={};
-
-  function audioPath(key,idx){
-    var lang=root.getAttribute('data-lang')==='en'?'en':'zh';
-    return 'audio/l'+key+'-s'+idx+'-'+lang+'.mp3';
-  }
-  function speak(key,idx,onEnd){
-    if(!voiceOn) return;
-    narrator.pause();
-    narrator.src=audioPath(key,idx);
-    narrator.currentTime=0;
-    narrator.onended=onEnd||null;
-    var p=narrator.play();
-    if(p&&p.catch) p.catch(function(){});
-  }
-  function stopVoice(){narrator.pause();narrator.onended=null;}
-  function setVoiceBtn(){
-    [].slice.call(document.querySelectorAll('[data-act="voice"]')).forEach(function(b){
-      b.innerHTML=voiceOn
-        ? '<span data-zh>语音：开</span><span data-en>Voice: on</span>'
-        : '<span data-zh>语音：关</span><span data-en>Voice: off</span>';
-    });
-  }
-  [].slice.call(document.querySelectorAll('[data-act="voice"]')).forEach(function(b){
-    b.addEventListener('click',function(){
-      voiceOn=!voiceOn;
-      setVoiceBtn();
-      if(!voiceOn){stopVoice();return;}
-      var p=document.querySelector('.lesson.is-on');
-      var s=state[p.getAttribute('data-panel')];
-      if(s&&s.timer) speak(p.getAttribute('data-panel'),s.i,function(){s.step(1);});
-    });
-  });
-
-  function initLesson(panel){
-    var scenes=[].slice.call(panel.querySelectorAll('.scene'));
-    var dotsWrap=panel.querySelector('[data-dots]');
-    var timeEl=panel.querySelector('[data-time]');
-    var playBtn=panel.querySelector('[data-act="play"]');
-    var key=panel.getAttribute('data-panel');
-    dotsWrap.innerHTML='';
-    scenes.forEach(function(_,i){
-      var b=document.createElement('button');
-      b.className='dot'+(i===0?' on':'');
-      b.type='button';
-      b.setAttribute('aria-label','Scene '+(i+1));
-      b.addEventListener('click',function(){pause();show(i);});
-      dotsWrap.appendChild(b);
-    });
-    var s={i:0,scenes:scenes,dots:[].slice.call(dotsWrap.children),timer:null};
-    state[key]=s;
-    function show(i){
-      s.i=(i+scenes.length)%scenes.length;
-      s.scenes.forEach(function(el,n){el.classList.toggle('is-active',n===s.i);});
-      s.dots.forEach(function(el,n){el.classList.toggle('on',n===s.i);});
-      var num=String(s.i+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
-      timeEl.textContent=num;
-      panel.querySelector('.scene-n').textContent=num;
-    }
-    function setPlayLabel(playing){
-      playBtn.innerHTML=playing
-        ? '<span data-zh>暂停</span><span data-en>Pause</span>'
-        : '<span data-zh>播放</span><span data-en>Play</span>';
-    }
-    function schedule(){clearTimeout(s.timer);s.timer=setTimeout(function(){step(1);},2600);}
-    function step(d){
-      show(s.i+d);
-      if(!s.timer) return;
-      if(voiceOn) speak(key,s.i,function(){step(1);});
-      else schedule();
-    }
-    function play(){
-      if(s.timer)return;
-      s.timer=true;
-      setPlayLabel(true);
-      if(voiceOn) speak(key,s.i,function(){step(1);});
-      else schedule();
-    }
-    function pause(){
-      if(typeof s.timer==='number') clearTimeout(s.timer);
-      s.timer=null;
-      stopVoice();
-      setPlayLabel(false);
-    }
-    s.show=show;s.play=play;s.pause=pause;s.step=step;s.schedule=schedule;
-    panel.querySelector('[data-act="prev"]').addEventListener('click',function(){pause();step(-1);});
-    panel.querySelector('[data-act="next"]').addEventListener('click',function(){pause();step(1);});
-    playBtn.addEventListener('click',function(){if(s.timer)pause();else play();});
-    show(0);
-  }
-  lessons.forEach(initLesson);
 
   [].slice.call(document.querySelectorAll('.tab')).forEach(function(tab){
     tab.addEventListener('click',function(){
@@ -469,18 +575,16 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 
   [].slice.call(document.querySelectorAll('.quiz')).forEach(function(q){
     [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
-      o.addEventListener('click',function(){
-        q.querySelector('.fb').classList.add('show');
-      });
+      o.addEventListener('click',function(){q.querySelector('.fb').classList.add('show');});
     });
   });
 
   document.addEventListener('keydown',function(e){
-    var panel=document.querySelector('.lesson.is-on');
-    var s=state[panel.getAttribute('data-panel')];
-    if(e.key===' '){e.preventDefault();if(s.timer)s.pause();else s.play();}
-    if(e.key==='ArrowRight'){s.pause();s.step(1);}
-    if(e.key==='ArrowLeft'){s.pause();s.step(-1);}
+    var p=document.querySelector('.lesson.is-on');
+    var api=state[p.getAttribute('data-panel')];
+    if(e.key===' '){e.preventDefault();api.toggle();}
+    else if(e.key==='ArrowRight'){e.preventDefault();api.seek(api.time()+5);api.toast('快进 5 秒');}
+    else if(e.key==='ArrowLeft'){e.preventDefault();api.seek(api.time()-5);api.toast('回退 5 秒');}
   });
 })();
 </script>
