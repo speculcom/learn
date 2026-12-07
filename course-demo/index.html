@@ -51,44 +51,88 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 .tab[aria-selected="true"]{border-color:var(--brand-line);background:var(--brand-soft);color:var(--ink)}
 .lesson{display:none}
 .lesson.is-on{display:block}
-.stage{position:relative;aspect-ratio:16/9;max-width:800px;margin:0 auto;background:var(--bg-panel);border:1px solid var(--line-mid);border-radius:14px;overflow:hidden}
-.scene{position:absolute;inset:0;padding:38px 40px 62px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease,visibility .4s;display:flex;flex-direction:column;justify-content:center}
+/* ===== 卡通动画舞台：恒亮的画面，不随明暗主题变，像一段儿童动画 ===== */
+.stage{position:relative;aspect-ratio:16/9;max-width:800px;margin:0 auto;border-radius:22px;overflow:hidden;
+  background:linear-gradient(170deg,#8fd3ff 0%,#cdeaff 44%,#eaf7ff 68%,#fff3d6 100%);
+  border:3px solid #fff;box-shadow:0 12px 34px rgba(24,78,158,.22),0 0 0 1px rgba(24,78,158,.08)}
+.scene{position:absolute;inset:0;padding:40px 46px 60px;opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility .45s;
+  display:flex;flex-direction:column;justify-content:center;color:#18294a;text-align:center;z-index:1}
 .scene.is-active{opacity:1;visibility:visible;transform:none}
-.scene-tag{position:absolute;top:16px;left:20px;font-size:12px;color:var(--ink-faint);letter-spacing:.06em}
-.scene-n{position:absolute;top:16px;right:20px;font-size:12px;color:var(--ink-faint)}
-.scene h2{font-size:clamp(18px,2.6vw,23px);font-weight:500;margin:0 0 14px;line-height:1.35}
-.scene .sub{color:var(--ink-mid);font-size:var(--fs-xs);margin:0}
-.caption{position:absolute;left:0;right:0;bottom:0;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 22px;background:rgba(0,0,0,.5);border-top:1px solid var(--line);font-size:var(--fs-xs);color:#fff}
-html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
-.chip{border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:8px;padding:7px 11px;font-size:15px;opacity:0;transform:translateY(8px)}
-.is-active .chip{animation:pop .45s ease forwards;animation-delay:var(--d,0s)}
-@keyframes pop{to{opacity:1;transform:none}}
-.chip-id{display:block;font-size:11px;color:var(--cyan);margin-top:3px;font-family:ui-monospace,monospace}
+.scene-tag{position:absolute;top:14px;left:20px;font-size:12px;font-weight:800;color:#2b6cb0;background:rgba(255,255,255,.82);padding:3px 12px;border-radius:20px}
+.scene-n{position:absolute;top:14px;right:20px;font-size:12px;font-weight:800;color:#2b6cb0;background:rgba(255,255,255,.82);padding:3px 12px;border-radius:20px}
+.scene h2{font-size:clamp(19px,2.4vw,25px);font-weight:800;margin:0 0 10px;line-height:1.35;color:#16335e;text-shadow:0 1px 0 #fff}
+.scene .sub{color:#35507a;font-size:14px;margin:12px 0 0;font-weight:600}
+.caption{position:absolute;left:14px;right:14px;bottom:12px;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:7px 18px;background:rgba(22,40,74,.9);border-radius:16px;font-size:14px;color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+/* 漂浮装饰 */
+.deco{position:absolute;pointer-events:none;user-select:none;font-size:22px;opacity:.9;animation:floaty 4.5s ease-in-out infinite;z-index:0}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+/* 吉祥物：小拓 */
+.buddy{position:absolute;right:16px;bottom:54px;width:66px;height:86px;z-index:2;animation:hop 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.buddy .ant{position:absolute;top:0;left:50%;width:2px;height:14px;background:#4a6fa5;transform:translateX(-50%);animation:sway 2.4s ease-in-out infinite;transform-origin:bottom}
+.buddy .ant i{position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:#ff6b81;box-shadow:0 0 0 3px rgba(255,107,129,.25)}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}}
+.buddy .head{position:absolute;top:12px;left:3px;right:3px;height:50px;border-radius:20px;background:linear-gradient(160deg,#7cc4ff,#4a86e8);border:3px solid #fff;box-shadow:0 4px 10px rgba(28,72,140,.3)}
+.buddy .face{position:absolute;inset:5px 6px}
+.buddy .eye{position:absolute;top:12px;width:11px;height:13px;background:#fff;border-radius:50%;animation:blink 4.2s infinite}
+.buddy .eye:after{content:"";position:absolute;top:4px;left:4px;width:5px;height:6px;background:#18335e;border-radius:50%}
+.buddy .eye.l{left:8px}.buddy .eye.r{right:8px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.buddy .cheek{position:absolute;top:24px;width:8px;height:5px;background:#ff8fa8;border-radius:50%;opacity:.85}
+.buddy .cheek.l{left:3px}.buddy .cheek.r{right:3px}
+.buddy .mouth{position:absolute;top:25px;left:50%;width:16px;height:9px;transform:translateX(-50%);border-bottom:3px solid #18335e;border-radius:0 0 12px 12px}
+.buddy .body{position:absolute;bottom:0;left:9px;right:9px;height:30px;border-radius:14px 14px 18px 18px;background:linear-gradient(160deg,#9fd8ff,#5b93ec);border:3px solid #fff;box-shadow:0 4px 10px rgba(28,72,140,.25)}
+.buddy .body span{position:absolute;top:7px;left:0;right:0;text-align:center;font-size:11px;font-weight:900;color:#fff;letter-spacing:.05em}
+.buddy .arm{position:absolute;bottom:20px;width:12px;height:22px;background:#5b93ec;border:3px solid #fff;border-radius:10px}
+.buddy .arm.l{left:-2px;transform:rotate(18deg)}.buddy .arm.r{right:-2px;transform:rotate(-18deg)}
+.buddy.mood-wow .mouth{width:14px;height:14px;border:3px solid #18335e;border-radius:50%;top:24px}
+.buddy.mood-think .eye.l{transform:scaleY(.3)}
+.buddy.mood-think .mouth{width:9px;height:9px;border:3px solid #18335e;border-radius:50%;top:26px}
+.buddy.mood-alert .mouth{border-bottom:none;border-top:3px solid #18335e;border-radius:12px 12px 0 0;top:30px}
+.buddy.mood-alert .eye{animation:none;transform:scale(.8)}
+.buddy.mood-cheer .eye{height:5px;top:15px;border-radius:5px}
+.buddy.mood-cheer .arm{animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(52deg)}}
+/* 大 emoji 场景主角 */
+.bigemoji{font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.14));animation:floaty 3s ease-in-out infinite;margin-bottom:4px}
+.emoji-row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:4px 0;font-size:26px}
+/* chips 彩色积木 */
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0}
+.chip{border:2px solid #fff;border-radius:14px;padding:9px 14px;font-size:15px;font-weight:800;color:#16335e;opacity:0;transform:translateY(10px) rotate(-3deg);box-shadow:0 4px 0 rgba(0,0,0,.12);background:#ffd166}
+.chip:nth-child(3n){background:#8ce99a}.chip:nth-child(3n+1){background:#ffd166}.chip:nth-child(3n+2){background:#a5d8ff}
+.is-active .chip{animation:popin .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:var(--d,0s)}
+@keyframes popin{to{opacity:1;transform:none}}
+.chip-id{display:block;font-size:11px;color:#0b4a8f;margin-top:3px;font-family:ui-monospace,monospace;font-weight:700}
+/* flow 糖果块 */
 .flow{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.box{border:1px solid var(--line-mid);background:var(--bg-inset);border-radius:10px;padding:12px 16px;font-size:14px;text-align:center}
-.box.brand{border-color:var(--brand-line);background:var(--brand-soft)}
-.box.cyan{border-color:var(--cyan);background:var(--cyan-soft)}
-.arrow{color:var(--ink-faint);font-size:20px}
-.meter{margin:10px auto 0;width:min(100%,520px)}
-.meter-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
-.meter-row .lbl{width:76px;color:var(--ink-mid);flex:none}
-.bar{flex:1;height:12px;border-radius:6px;background:var(--bg-inset);overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--cyan);width:0;transition:width .9s ease}
+.box{border:2px solid #fff;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:700;text-align:center;color:#16335e;background:#fff;box-shadow:0 4px 0 rgba(24,78,158,.15)}
+.box.brand{background:#ffd166}.box.cyan{background:#8ce99a}
+.arrow{color:#2b6cb0;font-size:22px;font-weight:900}
+/* meter 彩色进度 */
+.meter{margin:14px auto 0;width:min(100%,500px)}
+.meter-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px;font-weight:700;color:#24406b}
+.meter-row .lbl{width:80px;flex:none;text-align:left}
+.bar{flex:1;height:16px;border-radius:10px;background:rgba(255,255,255,.75);overflow:hidden;border:2px solid #fff}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4dd4ac,#2fb98a);width:0;transition:width .9s ease}
 .is-active .bar i{width:var(--w)}
-.bar i.warn{background:var(--warn)}
-.bar i.stop{background:var(--stop)}
-.meter-row .val{width:76px;text-align:right;font-family:ui-monospace,monospace;color:var(--ink-dim);flex:none}
-.window{position:relative;border:1px solid var(--line-mid);border-radius:12px;background:var(--bg-inset);padding:14px;margin:10px auto 0;width:min(100%,560px);display:flex;flex-direction:column;gap:8px}
-.window-head{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-dim)}
-.seg{border-radius:8px;padding:9px 12px;font-size:14px;background:var(--brand-soft);border:1px solid var(--brand-line);width:var(--w);transition:width .9s ease;min-width:92px}
-.seg.doc{background:var(--cyan-soft);border-color:var(--cyan)}
-.seg.out{background:var(--bg-panel);border-color:var(--line-mid);color:var(--ink-dim)}
-.overflow{border-color:var(--stop);background:var(--stop-soft);color:var(--ink)}
-.flash{border-color:var(--stop);box-shadow:0 0 0 2px var(--stop-soft)}
-.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.split2 .box{min-height:86px}
-.split2 b{font-weight:500;color:var(--ink)}
+.bar i.warn{background:linear-gradient(90deg,#ffd166,#ffa94d)}
+.bar i.stop{background:linear-gradient(90deg,#ff8787,#f03e3e)}
+.meter-row .val{width:76px;text-align:right;font-family:ui-monospace,monospace;color:#24406b;flex:none}
+/* window 魔法盒 */
+.window{position:relative;border:3px dashed #4a86e8;border-radius:18px;background:rgba(255,255,255,.85);padding:14px;margin:12px auto 0;width:min(100%,520px);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 rgba(74,134,232,.18)}
+.window-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#2b6cb0}
+.seg{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#16335e;background:#ffd166;width:var(--w);transition:width .9s ease;min-width:96px;border:2px solid #fff}
+.seg.doc{background:#8ce99a}.seg.out{background:#e9ecef;color:#5c6f8a}
+.overflow{background:#ff8787 !important;color:#7a0c0c !important;animation:shake .5s ease-in-out infinite alternate}
+.flash{animation:glow 1s ease-in-out infinite alternate}
+@keyframes shake{to{transform:translateX(5px) rotate(2deg)}}
+@keyframes glow{to{box-shadow:0 0 0 6px rgba(240,62,62,.3)}}
+/* split2 对比卡 */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.split2 .box{min-height:88px}
+.split2 b{font-weight:900;color:#16335e;font-size:16px}
 .ctrl{max-width:800px;margin:12px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn{background:var(--bg-panel);border:1px solid var(--line-mid);color:var(--ink);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:14px}
 .btn:hover{border-color:var(--brand-line)}
@@ -161,14 +205,16 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="scene-tag"><span data-zh>进门 · Token</span><span data-en>Getting in · Token</span></div>
 <div class="scene-n">01 / 06</div>
 
-<div class="scene is-active" data-scene="0">
+<div class="scene is-active" data-scene="0" data-mood="happy">
+<div class="bigemoji">💬</div>
 <h2><span data-zh>你输入的是一句话。</span><span data-en>You type a sentence.</span></h2>
 <div class="flow"><div class="box brand" style="font-size:17px"><span data-zh>请把这份报告总结成 300 字。</span><span data-en>Summarize this report in 300 words.</span></div><span class="arrow">→</span><div class="box"><span data-zh>大模型</span><span data-en>LLM</span></div></div>
 <p class="sub"><span data-zh>模型不直接读汉字或字母。</span><span data-en>The model does not read characters or letters directly.</span></p>
 <div class="caption"><span data-zh>先把话送进去，再看它内部发生了什么。</span><span data-en>Send the sentence in, then look at what happens inside.</span></div>
 </div>
 
-<div class="scene" data-scene="1">
+<div class="scene" data-scene="1" data-mood="think">
+<div class="bigemoji">✂️</div>
 <h2><span data-zh>第一步：切成片段。</span><span data-en>Step one: split it into pieces.</span></h2>
 <div class="chips">
 <span class="chip" style="--d:.05s" data-zh>请</span><span class="chip" style="--d:.05s" data-en>Please</span>
@@ -183,7 +229,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>切法由词表决定，不是按空格或标点随便切。</span><span data-en>The split follows the vocabulary, not simple spaces or punctuation.</span></div>
 </div>
 
-<div class="scene" data-scene="2">
+<div class="scene" data-scene="2" data-mood="think">
+<div class="bigemoji">🔢</div>
 <h2><span data-zh>第二步：每个片段映射成一个整数 ID。</span><span data-en>Step two: map each piece to an integer ID.</span></h2>
 <div class="chips">
 <span class="chip" style="--d:.1s"><span data-zh>请</span><span data-en>Please</span><span class="chip-id">1024</span></span>
@@ -196,7 +243,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>模型真正处理的是这串数字。</span><span data-en>What the model actually processes is this string of numbers.</span></div>
 </div>
 
-<div class="scene" data-scene="3">
+<div class="scene" data-scene="3" data-mood="happy">
+<div class="bigemoji">🎁</div>
 <h2><span data-zh>指令、资料、回答，共用同一个窗口。</span><span data-en>Instructions, sources and the answer share one window.</span></h2>
 <div class="flow">
 <div class="box"><span data-zh>你的指令</span><span data-en>Your instruction</span></div><span class="arrow">+</span>
@@ -210,7 +258,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>「答案很长」也会占掉预算，不只是资料占。</span><span data-en>A long answer also consumes budget, not just the source material.</span></div>
 </div>
 
-<div class="scene" data-scene="4">
+<div class="scene" data-scene="4" data-mood="happy">
+<div class="bigemoji">🧾</div>
 <h2><span data-zh>所以账单和长度限制都按 token 算。</span><span data-en>That is why billing and length limits count tokens.</span></h2>
 <div class="flow">
 <div class="box brand"><span data-zh>上下文长度上限</span><span data-en>Context length limit</span></div>
@@ -220,7 +269,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>不是按字数，也不是按「问了几次」。</span><span data-en>Not by character count, and not by the number of questions.</span></div>
 </div>
 
-<div class="scene" data-scene="5">
+<div class="scene" data-scene="5" data-mood="cheer">
+<div class="bigemoji">🏅</div>
 <h2><span data-zh>学完这一节，你能说清两件事。</span><span data-en>After this lesson, you can explain two things.</span></h2>
 <div class="split2">
 <div class="box"><b data-zh>token 是什么</b><b data-en>what a token is</b><br/><span data-zh>文本被切成的处理单位</span><span data-en>the unit text is cut into</span></div>
@@ -262,7 +312,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="scene-tag"><span data-zh>进门 · 上下文窗口</span><span data-en>Getting in · Context window</span></div>
 <div class="scene-n">01 / 07</div>
 
-<div class="scene is-active" data-scene="0">
+<div class="scene is-active" data-scene="0" data-mood="happy">
+<div class="bigemoji">📦</div>
 <h2><span data-zh>窗口，是模型一次能看见的 token 上限。</span><span data-en>The window is the maximum tokens the model can see at once.</span></h2>
 <div class="window" style="width:min(100%,520px)">
 <div class="window-head"><span data-zh>一次请求</span><span data-en>One request</span><span data-zh>上限 8,000 token</span><span data-en>limit 8,000 tokens</span></div>
@@ -273,7 +324,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>指令、资料、回答三者加起来，不能超过这条线。</span><span data-en>Instructions, sources and the answer together must stay under the line.</span></div>
 </div>
 
-<div class="scene" data-scene="1">
+<div class="scene" data-scene="1" data-mood="happy">
+<div class="bigemoji">✅</div>
 <h2><span data-zh>这个例子刚好装得下。</span><span data-en>This example just fits.</span></h2>
 <div class="meter">
 <div class="meter-row"><span class="lbl" data-zh>指令</span><span class="lbl" data-en>Instruction</span><span class="bar"><i style="--w:5%"></i></span><span class="val">200</span></div>
@@ -284,7 +336,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>记住：回答也要预留位置，不能把窗口塞满资料。</span><span data-en>Reserve room for the answer — do not fill the window with sources alone.</span></div>
 </div>
 
-<div class="scene" data-scene="2">
+<div class="scene" data-scene="2" data-mood="alert">
+<div class="bigemoji">💥</div>
 <h2><span data-zh>资料加到 9,000 token：超窗了。</span><span data-en>Sources grow to 9,000 tokens: overflow.</span></h2>
 <div class="window flash" style="width:min(100%,520px)">
 <div class="window-head"><span data-zh>一次请求</span><span data-en>One request</span><span data-zh>上限 8,000</span><span data-en>limit 8,000</span></div>
@@ -295,7 +348,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>不是「记不住」，是「这次没看见」。</span><span data-en>Not "forgot" — "not seen this time".</span></div>
 </div>
 
-<div class="scene" data-scene="3">
+<div class="scene" data-scene="3" data-mood="think">
+<div class="bigemoji">🙈</div>
 <h2><span data-zh>这两个说法，含义完全不同。</span><span data-en>These two claims mean different things.</span></h2>
 <div class="split2">
 <div class="box"><b data-zh>截断</b><b data-en>Truncation</b><br/><span data-zh>超出窗口的内容在本次请求中缺席</span><span data-en>Over-limit content is absent from this request</span></div>
@@ -304,7 +358,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>一个模型支持长上下文，不等于它下次对话还记得你。</span><span data-en>A long context window does not mean it remembers you next conversation.</span></div>
 </div>
 
-<div class="scene" data-scene="4">
+<div class="scene" data-scene="4" data-mood="think">
+<div class="bigemoji">🕵️</div>
 <h2><span data-zh>「塞了 500 页文档却答不出来」，先查这里。</span><span data-en>"Fed 500 pages and got no answer" — check here first.</span></h2>
 <div class="flow">
 <div class="box"><span data-zh>500 页文档</span><span data-en>500-page document</span></div><span class="arrow">→</span>
@@ -315,7 +370,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>先排除输入问题，再判断是不是模型不行。</span><span data-en>Rule out the input problem before blaming the model.</span></div>
 </div>
 
-<div class="scene" data-scene="5">
+<div class="scene" data-scene="5" data-mood="happy">
+<div class="bigemoji">🛠️</div>
 <h2><span data-zh>装不下时的三个办法。</span><span data-en>Three ways to deal with overflow.</span></h2>
 <div class="split2">
 <div class="box"><b data-zh>挑重点</b><b data-en>Select</b><br/><span data-zh>只放与问题相关的块</span><span data-en>Only include relevant chunks</span></div>
@@ -326,7 +382,8 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
 <div class="caption"><span data-zh>四种办法解决的是不同问题，别混为一谈。</span><span data-en>These solve different problems — keep them apart.</span></div>
 </div>
 
-<div class="scene" data-scene="6">
+<div class="scene" data-scene="6" data-mood="cheer">
+<div class="bigemoji">🎯</div>
 <h2><span data-zh>学完这一节，你能做一次判断。</span><span data-en>After this lesson, you can make one call.</span></h2>
 <div class="split2">
 <div class="box"><b data-zh>能区分</b><b data-en>Tell apart</b><br/><span data-zh>截断 / 没记住 / 没检索到</span><span data-en>truncated / not persisted / not retrieved</span></div>
@@ -544,6 +601,25 @@ html[data-theme="light"] .caption{background:rgba(20,12,40,.86)}
     build();setScene(0,0);render();
     state[key]={play:play,pause:pause,toggle:function(){playing?pause():play();},seek:seek,time:function(){return t;},toast:function(m){if(toastEl)toast(toastEl,m);},relang:relang};
   }
+
+
+  // 注入吉祥物小拓与漂浮装饰（纯视觉，不影响播放器逻辑）
+  [].slice.call(document.querySelectorAll('.scene')).forEach(function(sc){
+    if(sc.querySelector('.buddy'))return;
+    var b=document.createElement('div');
+    b.className='buddy mood-'+(sc.getAttribute('data-mood')||'happy');
+    b.setAttribute('aria-hidden','true');
+    b.innerHTML='<div class="ant"><i></i></div><div class="head"><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i></div></div><div class="body"><span>AI</span></div><div class="arm l"></div><div class="arm r"></div>';
+    sc.appendChild(b);
+  });
+  [].slice.call(document.querySelectorAll('.stage')).forEach(function(st){
+    if(st.querySelector('.deco'))return;
+    [['☁️','5%','24%','0s'],['⭐','15%','62%','.8s'],['☁️','78%','30%','1.4s'],['✨','88%','64%','.4s'],['🌈','48%','4%','2s']].forEach(function(d){
+      var e=document.createElement('div');e.className='deco';e.textContent=d[0];
+      e.style.left=d[1];e.style.top=d[2];e.style.animationDelay=d[3];
+      st.insertBefore(e,st.firstChild);
+    });
+  });
 
   var lessons=[].slice.call(document.querySelectorAll('.lesson'));
   lessons.forEach(initLesson);
