@@ -204,10 +204,14 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
   .src{font-size:12px;line-height:1.7}
 }
 @media (max-width: 620px){
-  .scene{padding:26px 14px 52px}
-  .scene h2{font-size:16px;margin-bottom:7px}
-  .emoji-row{font-size:20px;gap:8px}
-  .bigemoji{font-size:24px}
+  /* 16:9 在 390px 宽只有 204px 高，emoji/标题/字幕会挤成一团；改 4:3 给内容留空间 */
+  .stage{aspect-ratio:4/3}
+  .scene{padding:30px 14px 54px}
+  .scene-tag,.scene-n{font-size:10px;top:9px;padding:2px 9px}
+  .scene-tag{left:10px}.scene-n{right:10px}
+  .scene h2{font-size:16px;margin-bottom:7px;line-height:1.3}
+  .emoji-row{font-size:19px;gap:7px}
+  .bigemoji{font-size:21px;margin-bottom:2px}
   .buddy{width:42px;height:56px;right:5px;bottom:40px}
   .buddy .head{height:32px;top:7px}
   .buddy .eye{top:7px}
@@ -222,12 +226,24 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
   .chips{gap:5px}
   .chip{font-size:12px;padding:6px 8px}
   .chip-id{font-size:10px}
-  .player-bar{gap:5px}
-  .pbtn{min-width:36px;height:38px;padding:0 6px;font-size:12px}
+  /* 控件两行：第一行播放/快退/快进/时间/倍速，第二行进度条 + 语音/全屏 */
+  .player-bar{gap:5px;display:grid;grid-template-columns:auto auto auto 1fr 1fr auto;align-items:center}
+  .player-bar [data-act="play"]{grid-column:1}
+  .player-bar [data-act="back"]{grid-column:2}
+  .player-bar [data-act="fwd"]{grid-column:3}
+  .player-bar [data-cur]{grid-column:4;text-align:right}
+  .player-bar [data-act="rate"]{grid-column:5;justify-self:end}
+  .player-bar [data-total]{display:none}
+  .player-bar .seek{grid-column:1/5;grid-row:2;min-width:0;width:100%;order:0}
+  .player-bar [data-act="voice"]{grid-column:5;grid-row:2}
+  .player-bar [data-act="full"]{grid-column:6;grid-row:1/3}
+  .pbtn{min-width:36px;height:40px;padding:0 6px;font-size:12px}
   .pbtn.main{min-width:42px}
   .ptime{font-size:11px;min-width:38px}
-  .seek{min-width:70px}
   .dots{display:none}
+  /* 底部固定快捷栏不遮挡正文 */
+  .note,.quiz,.src,.next{margin-bottom:8px}
+  main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .toast{top:12%;font-size:12px;padding:5px 11px}
   /* 移动端点画面更应切播放/暂停还是倍速？保留倍速，但给个明显提示 */
   .player .stage{cursor:pointer}
