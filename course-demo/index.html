@@ -264,11 +264,11 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
   background:radial-gradient(ellipse at 50% 44%,#3b3168 0%,#1d1a44 55%,#0a0820 100%)}
 .fx.is-on{display:block}
 .fx .fx-sky{position:absolute;inset:0;background:linear-gradient(170deg,#8fd3ff 0%,#cdeaff 44%,#fff3d6 100%);opacity:0}
-/* 蒲公英本体：花瓣 + 笑脸 + 茎 */
+/* 蒲公英本体：放射绒丝（每根=一颗带绒毛的小种子）+ 笑脸花心 + 茎 */
 .floret{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 50%}
-.floret .petal{position:absolute;left:-8px;top:-52px;width:16px;height:46px;border-radius:50% 50% 46% 46%;
-  background:linear-gradient(to bottom,#efb8ff 0%,#c79af5 45%,#9bc7ff 100%);
-  box-shadow:0 0 8px rgba(199,154,245,.35);transform-origin:8px 52px;will-change:transform,opacity}
+.floret .petal{position:absolute;left:-9px;top:-40px;width:18px;height:40px;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  filter:drop-shadow(0 0 3px rgba(199,154,245,.35));transform-origin:9px 40px;will-change:transform,opacity}
 .floret .face{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;
   background:radial-gradient(circle at 38% 32%,#fff8e8,#f6e3b8);box-shadow:0 3px 12px rgba(0,0,0,.25)}
 .floret .eye{position:absolute;top:19px;width:9px;height:11px;border-bottom:3px solid #4a3b6e;border-radius:0 0 9px 9px}
@@ -283,8 +283,9 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 .fx .seed{position:absolute;left:50%;top:50%;width:16px;height:22px;background-repeat:no-repeat;
   background-position:center;background-size:contain;opacity:0;will-change:transform,opacity}
 /* 组字时的辅助描边文字，让种子组成的课名更易读 */
-.fx .wordguide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:94%;text-align:center;
-  font-weight:900;font-size:clamp(22px,5vw,46px);letter-spacing:.04em;color:rgba(233,220,255,.14);
+.fx .wordguide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96%;text-align:center;
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:900;font-size:clamp(22px,5vw,46px);letter-spacing:0;color:rgba(233,220,255,.14);
   -webkit-text-stroke:1.6px rgba(214,186,255,.75);text-shadow:0 0 22px rgba(155,199,255,.35);
   opacity:0;pointer-events:none;white-space:nowrap}
 .fx .wordguide [data-en]{display:none}
@@ -304,7 +305,7 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 .fx .fin-seed{position:absolute;left:50%;top:50%;font-size:15px;opacity:0;will-change:transform,opacity}
 @media (max-width:620px){
   .floret{transform-origin:50% 50%}
-  .floret .petal{width:12px;height:34px;left:-6px;top:-40px;transform-origin:6px 40px}
+  .floret .petal{width:14px;height:32px;left:-7px;top:-32px;transform-origin:7px 32px}
   .floret .face{width:40px;height:40px;left:-20px;top:-20px}
   .floret .eye{top:15px;width:7px;height:9px}.floret .eye.l{left:8px}.floret .eye.r{right:8px}
   .floret .smile{top:19px;width:12px;height:7px}.floret .cheek{top:22px;width:6px;height:3px}
@@ -402,7 +403,7 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 <div class="fx intro" data-fx="intro" aria-hidden="true">
 <div class="fx-sky" data-fx-sky></div>
 <div class="floret" data-floret><div data-petals></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
-<div class="wordguide" data-wordguide><span data-zh>AI 入门动画课</span><span data-en>AI Primer</span></div>
+<div class="wordguide" data-wordguide><span data-zh>一句话怎么被切成 Token</span><span data-en>How a sentence becomes tokens</span></div>
 <div data-seeds></div>
 </div>
 <div class="fx outro" data-fx="outro" aria-hidden="true">
@@ -524,7 +525,7 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 <div class="fx intro" data-fx="intro" aria-hidden="true">
 <div class="fx-sky" data-fx-sky></div>
 <div class="floret" data-floret><div data-petals></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
-<div class="wordguide" data-wordguide><span data-zh>AI 入门动画课</span><span data-en>AI Primer</span></div>
+<div class="wordguide" data-wordguide><span data-zh>上下文窗口装不下时发生什么</span><span data-en>When the context window overflows</span></div>
 <div data-seeds></div>
 </div>
 <div class="fx outro" data-fx="outro" aria-hidden="true">
@@ -720,35 +721,65 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
     "<circle cx='24' cy='2' r='1.5'/><circle cx='29' cy='5' r='1.5'/><circle cx='2' cy='12' r='1.3'/><circle cx='30' cy='12' r='1.3'/></g>"+
     "<ellipse cx='16' cy='41' rx='2.2' ry='3' fill='#b79ae9'/></svg>");
   var AC=null, introBuf=null, outroBuf=null, musicSrc=null, musicGain=null;
-  // 程序化合成开场/结尾音乐：轻柔钢片琴 + 回声，无外部音频文件
-  function renderTune(notes,dur){
-    var sr=22050,off=new OfflineAudioContext(1,Math.ceil(sr*dur),sr);
-    var delay=off.createDelay();delay.delayTime.value=.26;
-    var fb=off.createGain();fb.gain.value=.24;
-    var wet=off.createGain();wet.gain.value=.34;
-    delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(off.destination);
-    notes.forEach(function(n){
-      var osc=off.createOscillator(),g=off.createGain();
-      osc.type='triangle';osc.frequency.value=n[0];
-      g.gain.setValueAtTime(.0001,n[1]);
-      g.gain.linearRampToValueAtTime(n[3]||.14,n[1]+.035);
-      g.gain.exponentialRampToValueAtTime(.0001,n[1]+n[2]);
-      osc.connect(g);g.connect(off.destination);g.connect(delay);
-      osc.start(n[1]);osc.stop(n[1]+n[2]+.05);
-    });
+  // 程序化配乐：音乐盒主旋律 + 和弦垫 + 琶音 + 低音 + 混响，四声部 C-G-Am-F，零外部文件无版权
+  function renderTune(kind,dur){
+    var sr=44100,off=new OfflineAudioContext(2,Math.ceil(sr*dur),sr);
+    // 混响（合成的脉冲响应，让声音空灵不干硬）
+    var conv=off.createConvolver(),irl=Math.floor(sr*1.5),ir=off.createBuffer(2,irl,sr);
+    for(var c=0;c<2;c++){var ch=ir.getChannelData(c);for(var i=0;i<irl;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/irl,2.8);}
+    conv.buffer=ir;
+    var wet=off.createGain();wet.gain.value=.20;conv.connect(wet);wet.connect(off.destination);
+    // 总线 + 压缩器，防止多声部叠加削波
+    var bus=off.createGain(),comp=off.createDynamicsCompressor();
+    comp.threshold.value=-16;comp.knee.value=14;comp.ratio.value=3;comp.attack.value=.004;comp.release.value=.24;
+    bus.connect(comp);comp.connect(off.destination);comp.connect(conv);
+    // 单个音符：多泛音叠加出温暖音色；pad 慢起、bell 快起
+    function note(freq,t,dur,vol,timbre,panv){
+      var dest=bus;
+      if(off.createStereoPanner){var pn=off.createStereoPanner();pn.pan.value=panv||0;pn.connect(bus);dest=pn;}
+      var parts=timbre==='pad'?[[1,1],[2,.25],[3,.08]]:
+                timbre==='bass'?[[1,1],[2,.16]]:[[1,1],[2,.4],[3,.16],[4,.06]];
+      var atk=timbre==='pad'?.5:.006;
+      parts.forEach(function(q){
+        var o=off.createOscillator(),g=off.createGain();
+        o.type='sine';o.frequency.value=freq*q[0];
+        g.gain.setValueAtTime(.0001,t);
+        g.gain.linearRampToValueAtTime(vol*q[1],t+atk);
+        if(timbre==='pad')g.gain.setValueAtTime(vol*q[1],t+dur*.55);
+        g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+        o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.03);
+      });
+    }
+    var F={C3:130.81,G3:196,A3:220,B3:246.94,F3:174.61,
+      C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,
+      C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,C6:1046.5,E6:1318.5};
+    function bar(t,chord,bassNote,arp,mel){
+      chord.forEach(function(f){note(f,t,2.05,.030,'pad',-.05);});
+      note(bassNote,t,1.7,.075,'bass',0);
+      note(bassNote*1.5,t+1.0,.7,.045,'bass',0);
+      arp.forEach(function(f,i){note(f,t+.12+i*.45,1.0,.040,'bell',-.25);});
+      mel.forEach(function(m){note(m[0],t+m[1],m[2],m[3]||.10,'bell',.18);});
+    }
+    if(kind==='intro'){
+      bar(0,[F.C4,F.E4,F.G4],F.C3,[F.G4,F.C5,F.E5,F.C5],[[F.E5,.05,.7],[F.G5,.55,.8],[F.C6,1.15,1.1,.11]]);
+      bar(2,[F.G3,F.B3,F.D4],F.G3,[F.B4,F.D5,F.G5,F.D5],[[F.D5,2.05,.7],[F.B4,2.55,.8],[F.G5,3.15,1.1,.11]]);
+      bar(4,[F.A3,F.C4,F.E4],F.A3,[F.C5,F.E5,F.A5,F.E5],[[F.E5,4.05,.7],[F.C5,4.55,.8],[F.A4,5.15,1.1,.11]]);
+      bar(6,[F.F3,F.A3,F.C4],F.F3,[F.A4,F.C5,F.G5,F.C5],[[F.A4,6.05,.6],[F.C5,6.5,.7],[F.G5,7.0,.7],[F.C6,7.5,.85,.12]]);
+    }else{
+      bar(0,[F.F3,F.A3,F.C4],F.F3,[F.A4,F.C5,F.A4,F.C5],[[F.C5,.05,.8],[F.A4,.6,.8],[F.F4,1.15,1.0]]);
+      bar(1.9,[F.G3,F.B3,F.D4],F.G3,[F.B4,F.D5,F.B4,F.D5],[[F.D5,1.95,.8],[F.B4,2.5,.8],[F.G4,3.05,1.0]]);
+      [F.C4,F.E4,F.G4].forEach(function(f){note(f,3.9,1.8,.038,'pad',0);});
+      note(F.C3,3.9,1.75,.08,'bass',0);
+      [[F.C5,3.9,.8],[F.E5,4.3,.85],[F.G5,4.65,.9],[F.C6,5.0,.72,.12]].forEach(function(m){note(m[0],m[1],m[2],m[3]||.10,'bell',.12);});
+    }
     return off.startRendering();
   }
   function initMusic(){
     try{
       AC=new (window.AudioContext||window.webkitAudioContext)();
       musicGain=AC.createGain();musicGain.gain.value=.8;musicGain.connect(AC.destination);
-      var intro=[[523.25,0,1.3,.11],[659.25,.42,1.3,.11],[783.99,.84,1.5,.12],[1046.5,1.3,1.7,.13],
-                 [783.99,2.1,1.2,.1],[659.25,2.5,1.2,.1],[880,2.95,1.4,.11],[1046.5,3.4,1.6,.12],
-                 [1318.5,4.15,1.8,.1],[1046.5,4.6,1.8,.09],[1318.5,5.3,1.2,.07]];
-      var outro=[[1046.5,0,1.4,.1],[880,.5,1.4,.1],[783.99,1.05,1.5,.11],[659.25,1.6,1.6,.11],
-                 [523.25,2.2,3.2,.12],[659.25,2.45,3.1,.1],[783.99,2.7,3,.1],[1046.5,4.1,1.5,.08]];
-      renderTune(intro,INTRO).then(function(b){introBuf=b;});
-      renderTune(outro,OUTRO).then(function(b){outroBuf=b;});
+      renderTune('intro',INTRO).then(function(b){introBuf=b;window.__introBuf=b;});
+      renderTune('outro',OUTRO).then(function(b){outroBuf=b;window.__outroBuf=b;});
     }catch(e){AC=null;}
   }
   function stopMusic(){if(musicSrc){try{musicSrc.onended=null;musicSrc.stop();}catch(e){}musicSrc=null;}}
@@ -794,28 +825,47 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
     var finSeedsWrap=fxOutro.querySelector('[data-fin-seeds]'),brandcard=fxOutro.querySelector('[data-brandcard]');
     var floret=fxIntro.querySelector('[data-floret]'),introSky=fxIntro.querySelector('[data-fx-sky]'),outroSky=fxOutro.querySelector('[data-fx-sky]');
     var wordguide=fxIntro.querySelector('[data-wordguide]');
-    var PETALS=24,SEEDS=150,FIN=14;
-    for(var q=0;q<PETALS;q++){var e=document.createElement('i');e.className='petal';petalsWrap.appendChild(e);}
+    var PETALS=40,SEEDS=150,FIN=14;
+    var SEED_URL='url("'+SEED_SVG+'")';
+    for(var q=0;q<PETALS;q++){var e=document.createElement('i');e.className='petal';e.style.backgroundImage=SEED_URL;petalsWrap.appendChild(e);}
     var petals=[].slice.call(petalsWrap.children);
-    for(var q=0;q<SEEDS;q++){var e=document.createElement('i');e.className='seed';e.style.backgroundImage='url("'+SEED_SVG+'")';seedsWrap.appendChild(e);}
+    for(var q=0;q<SEEDS;q++){var e=document.createElement('i');e.className='seed';e.style.backgroundImage=SEED_URL;seedsWrap.appendChild(e);}
     var seeds=[].slice.call(seedsWrap.children);
     var finSeeds=[];
     for(var q=0;q<FIN;q++){var e=document.createElement('i');e.className='fin-seed';e.textContent=['✨','🌸','💫','⭐'][q%4];finSeedsWrap.appendChild(e);finSeeds.push(e);}
     function clamp01(x){return x<0?0:x>1?1:x;}
     function ease(x){return 1-Math.pow(1-clamp01(x),3);}
-    // 把课程名采样成点阵，让蒲公英种子汇聚成字
-    var wordPts=[],wordW=0,wordH=0;
+    // 把「本课标题」采样成点阵，让蒲公英种子汇聚成这一课的名字
+    var LESSON_TITLES={
+      '1':{zh:'一句话怎么被切成 Token',en:'How a sentence becomes tokens'},
+      '2':{zh:'上下文窗口装不下时发生什么',en:'When the context window overflows'}
+    };
+    var wordPts=[],wordW=0,wordH=0,wordFont=56;
     function sampleWord(){
-      var en=lang()==='en',text=en?'AI Primer':'AI 入门动画课';
-      var c=document.createElement('canvas'),W=600,H=120;c.width=W;c.height=H;
+      var en=lang()==='en';
+      var text=(LESSON_TITLES[key]||LESSON_TITLES['1'])[en?'en':'zh'];
+      var c=document.createElement('canvas'),W=760,H=132;c.width=W;c.height=H;
       var x=c.getContext('2d');
+      var fam='system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      var font=en?58:64;
+      x.font='900 '+font+'px '+fam;
+      var m=x.measureText(text).width;
+      if(m>W*.94){font=Math.max(26,Math.floor(font*W*.94/m));}
+      wordFont=font;
       x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-      x.font='900 '+(en?58:62)+'px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      x.font='900 '+font+'px '+fam;
       x.fillText(text,W/2,H/2);
       var d=x.getImageData(0,0,W,H).data,pts=[];
       for(var yy=2;yy<H;yy+=4)for(var xx=2;xx<W;xx+=4){if(d[(yy*W+xx)*4+3]>90)pts.push([xx,yy]);}
       wordPts=pts;wordW=W;wordH=H;
     }
+    // 让辅助描边文字跟随本课标题与语言
+    function setWordGuide(){
+      var t=LESSON_TITLES[key]||LESSON_TITLES['1'];
+      wordguide.querySelector('[data-zh]').textContent=t.zh;
+      wordguide.querySelector('[data-en]').textContent=t.en;
+    }
+    setWordGuide();
     sampleWord();
 
     dotsWrap.innerHTML='';
@@ -846,20 +896,20 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
       if(type==='intro'){
         if(!playing&&off<0.35)off=1.5; // 静止时显示完整蒲公英作为封面
         var bloom=clamp01(off/1.5),fade=clamp01((off-7.1)/1.4);
-        var sc=.62+.38*ease(bloom);
+        var sc=.7+1.05*ease(bloom); // 封面绒球放大到 1.75 倍，更醒目
         floret.style.transform='translate(-50%,-50%) scale('+sc+') rotate('+(Math.sin(bloom*4)*3)+'deg)';
         floret.style.opacity=String(bloom*(1-clamp01((off-3.1)/1.0)));
         petals.forEach(function(el,i){
           var delay=(i%8)*.075+Math.floor(i/8)*.03;
           var f=ease((off-1.6-delay)/2.0);
           var ang=i*(360/PETALS)+f*50;
-          var rad=(1-bloom)*-26+f*(150+(i%5)*24);
+          var rad=bloom*9+f*(150+(i%5)*24); // 先展开成蓬松球，再飞散
           el.style.transform='rotate('+ang.toFixed(1)+'deg) translateY('+(-rad).toFixed(1)+'px) scale('+(1-f*.35).toFixed(2)+')';
           el.style.opacity=String((1-f)*bloom);
         });
         // 阶段一 2.3-4.3s：种子散开飘满屏；阶段二 4.4-6.3s：汇聚成课程名
-        var scale=Math.min(1.15,(stage.clientWidth||700)/650);
-        wordguide.style.fontSize=((lang()==='en'?58:62)*scale).toFixed(1)+'px';
+        var scale=Math.min(1.1,(stage.clientWidth||760)/wordW);
+        wordguide.style.fontSize=(wordFont*scale).toFixed(1)+'px';
         seeds.forEach(function(el,i){
           var s=ease(clamp01((off-2.3-i*.012)/2.0));
           var ang=(i*137)%360,rad=30+s*(150+(i%5)*34);
