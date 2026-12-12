@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>How an agent differs from a chatbot | AI Primer</title>
+<title>How an agent differs from a chatbot | AI Course</title>
 <meta content="Answering and acting are different jobs. An agent breaks work into steps, calls tools, reads results and keeps going, sometimes with side effects. The dividing line is not intelligence but action and permission." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/agent-vs-chatbot/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="How an agent differs from a chatbot | AI Primer" property="og:title"/>
+<meta content="How an agent differs from a chatbot | AI Course" property="og:title"/>
 <meta content="Answering and acting are different jobs. An agent breaks work into steps, calls tools, reads results and keeps going, sometimes with side effects. The dividing line is not intelligence but action and permission." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/agent-vs-chatbot/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">用深</span><span data-en="">Going deeper</span> / Lesson 10</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
   <section class="course-hero">
-    <div class="kicker">Going deeper · Lesson 10</div>
+    <div class="kicker">L10 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
     <h1><span data-zh="">Agent 和聊天机器人差在哪</span><span data-en="">How an agent differs from a chatbot</span></h1>
     <p class="deck"><span data-zh="">会回答与会行动是两件事。Agent 会拆步骤、调工具、读结果、继续走，甚至产生副作用。分界线不在「聪不聪明」，而在有没有行动和权限。</span><span data-en="">Answering and acting are different jobs. An agent breaks work into steps, calls tools, reads results and keeps going, sometimes with side effects. The dividing line is not intelligence but action and permission.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">用深</span><span data-en="">Going deeper</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">一个只回答，一个会动手</span><span data-en="">One answers, the other acts</span></h2></header>
       <div class="ch-body"><p><span data-zh="">聊天机器人给你一段文字，你拿去自己执行。Agent 会把目标拆成步骤，调用工具查库存、改工单、发邮件，然后读取结果决定下一步。</span><span data-en="">A chatbot gives you text that you execute yourself. An agent splits a goal into steps, calls tools to check stock, edit a ticket or send mail, then reads the result to decide the next step.</span></p><p><span data-zh="">关键不是它说话更像人，而是它产生了你之外的动作。动作会带来副作用，所以权限成了核心问题。</span><span data-en="">The key is not more human-sounding speech but actions beyond your own. Actions have side effects, which makes permissions central.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一个气泡，右边一条带工具图标的循环路径。</span><span data-en="">A speech bubble on the left, a looping path with tool icons on the right.</span></p><code><span data-zh="">回答 ≠ 行动</span><span data-en="">answering ≠ acting</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">Agent 的一轮循环</span><span data-en="">One agent loop</span></h2></header>
       <div class="ch-body"><p><span data-zh="">典型循环是：看目标 → 拆步骤 → 选工具 → 执行 → 读结果 → 判断下一步 → 继续或收尾。每一步都可能重新调用模型。</span><span data-en="">A typical loop is: read the goal → plan steps → choose a tool → execute → read the result → judge the next move → continue or stop. The model may be called again at each step.</span></p><p><span data-zh="">循环越长，累计的错误概率越高，token 成本也越高。所以给 Agent 的任务要能拆、能查、能中途停下。</span><span data-en="">The longer the loop, the more errors compound and the more tokens are spent. Agent tasks therefore need to be splittable, checkable and stoppable.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个六步循环图，中间是模型，外圈是工具与结果。</span><span data-en="">A six-step loop with the model at the centre and tools and results around it.</span></p><code><span data-zh="">计划 → 工具 → 结果 → 再判断</span><span data-en="">plan → tool → result → judge again</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">什么时候该用聊天</span><span data-en="">When chat is the right choice</span></h2></header>
       <div class="ch-body"><p><span data-zh="">如果你要的是解释、起草、改写、梳理思路，而且最后一步由你来做，聊天就够了。它便宜、可控、没有副作用。</span><span data-en="">If you want explanation, drafting, rewriting or organising thoughts, and you take the final step yourself, chat is enough. It is cheap, controllable and side-effect free.</span></p><p><span data-zh="">把这种任务做成 Agent，只会多出工具、权限和失败处理，收益却很有限。</span><span data-en="">Turning such a task into an agent only adds tools, permissions and failure handling for little gain.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张清单：解释、起草、改写、梳理，都打上「聊天即可」。</span><span data-en="">A checklist: explain, draft, rewrite, organise — all marked “chat is enough”.</span></p><code><span data-zh="">人来执行最后一步 → 聊天</span><span data-en="">human takes the last step → chat</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">什么时候该用 Agent</span><span data-en="">When an agent is worth it</span></h2></header>
       <div class="ch-body"><p><span data-zh="">任务跨多个系统、需要反复查询、结果必须写回某个地方，而且每一步都能检查，才值得用 Agent。例如查库存后改工单，再回写状态。</span><span data-en="">An agent earns its keep when a task spans systems, needs repeated lookups, must write results somewhere and each step can be checked — for instance checking stock, editing a ticket and writing back a status.</span></p><p><span data-zh="">判断标准是：有没有真实动作？有没有可核查的中间状态？出错了能不能回滚？三个都答不上，就先别上 Agent。</span><span data-en="">The test: is there a real action, a checkable intermediate state and a way to roll back? If you cannot answer all three, hold off.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个勾选框：真实动作、可查状态、可回滚。</span><span data-en="">Three checkboxes: real action, checkable state, rollback.</span></p><code><span data-zh="">有副作用，才需要 Agent</span><span data-en="">side effects justify an agent</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">两类新风险</span><span data-en="">Two new risks</span></h2></header>
       <div class="ch-body"><p><span data-zh="">第一类是误动作：把草稿当成指令发出去，删错文件，改错记录。第二类是越权：Agent 拿到了超出任务需要的权限，一次错误就能造成大范围影响。</span><span data-en="">The first is a wrong action: sending a draft, deleting the wrong file, editing the wrong record. The second is excess permission: an agent given more access than the task needs turns one mistake into a large incident.</span></p><p><span data-zh="">所以给 Agent 配权限要按最小必要原则：只读的别给写，能写一条的别给批量，重要动作要人确认。</span><span data-en="">Grant least-necessary permissions: do not give write access for read-only tasks, do not allow bulk edits for a single record, and require human confirmation for important actions.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一把钥匙被换成更小的钥匙，旁边加一道确认门。</span><span data-en="">A large key is swapped for a smaller one, with a confirmation gate beside it.</span></p><code><span data-zh="">最小权限 + 关键动作确认</span><span data-en="">least privilege + confirm key actions</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">从工具到协议</span><span data-en="">From tools to protocols</span></h2></header>
       <div class="ch-body"><p><span data-zh="">Agent 要调工具，就得有人告诉它有哪些工具、参数是什么、什么结果算成功。这就是工具定义；MCP 则是让不同产品用统一方式接工具的一类协议。</span><span data-en="">To call tools, an agent must know which tools exist, their parameters and what counts as success. That is a tool definition; MCP is one protocol for connecting tools across products in a common way.</span></p><p><span data-zh="">下一课分清这两个概念，并说清接入之后权限边界在哪。</span><span data-en="">Next, separate those two ideas and spell out where the permission boundary sits.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工具定义卡与协议插头并排，通向 Agent。</span><span data-en="">A tool-definition card and a protocol plug sit side by side, leading to the agent.</span></p><code><span data-zh="">下一课：MCP 与工具接入</span><span data-en="">Next: MCP and tool connections</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">Agent 就是更聪明的聊天机器人。</span><span data-en="">An agent is just a smarter chatbot.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">区别在是否自主调用工具、产生副作用，不在回答是否更聪明。</span><span data-en="">The difference is autonomous tool use and side effects, not smarter answers.</span></p></div>
   </div><div class="mis">
@@ -250,13 +268,10 @@
     <div class="mis-no"><b>× <span data-zh="">Agent 权限给大一点，省得来回确认。</span><span data-en="">Give agents broad permissions to avoid constant confirmations.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">权限越大，一次错误的影响越大。按最小必要授予，并对关键动作设确认。</span><span data-en="">Broader permissions magnify a single mistake. Grant least privilege and confirm key actions.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>Chat gives answers; an agent performs actions.</li><li>Use an agent only when there is a real action, a checkable state and a rollback.</li><li>Agent risks are wrong actions and excess privilege, held in check by least permission and confirmation.</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Chat gives answers; an agent performs actions.</li><li>Use an agent only when there is a real action, a checkable state and a rollback.</li><li>Agent risks are wrong actions and excess privilege, held in check by least permission and confirmation.</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/"><span data-zh="">术语：AI Agent 与聊天机器人的区别</span><span data-en="">Term: agent vs chatbot</span></a></li><li><a href="https://learn.specul.com/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/"><span data-zh="">术语：Workflow 还是 Agent</span><span data-en="">Term: workflow or agent</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/" rel="noopener"><span data-zh="">站内术语：智能体 - Agent</span><span data-en="">Internal term: agent</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="noopener"><span data-zh="">站内术语：AI Agent 与聊天机器人的区别</span><span data-en="">Internal term: agent vs chatbot</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%9D%83%E9%99%90/" rel="noopener"><span data-zh="">站内术语：权限</span><span data-en="">Internal term: permissions</span></a><small>学 AI · internal</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/"><span data-zh="">术语：AI Agent 与聊天机器人的区别</span><span data-en="">Term: agent vs chatbot</span></a></li><li><a href="https://learn.specul.com/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/"><span data-zh="">术语：Workflow 还是 Agent</span><span data-en="">Term: workflow or agent</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/" rel="noopener"><span data-zh="">站内术语：智能体 - Agent</span><span data-en="">Internal term: agent</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="noopener"><span data-zh="">站内术语：AI Agent 与聊天机器人的区别</span><span data-en="">Internal term: agent vs chatbot</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%9D%83%E9%99%90/" rel="noopener"><span data-zh="">站内术语：权限</span><span data-en="">Internal term: permissions</span></a><small>学 AI · internal</small></li></ul>
       <div class="lesson-nav">
     <a href="../context-overflow/"><span>← Previous</span><b>When the context window overflows</b></a>
     <a class="next" href="../mcp-and-tools/"><span>Next →</span><b>MCP and tool connections</b></a>
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
