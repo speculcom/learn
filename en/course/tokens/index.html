@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>How a sentence becomes tokens | AI Primer</title>
+<title>How a sentence becomes tokens | AI Course</title>
 <meta content="A model does not read your words one by one. It splits text into pieces, then turns those pieces into integer IDs from a vocabulary. This lesson follows that path and explains why it sets the length limit and the bill." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/tokens/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="How a sentence becomes tokens | AI Primer" property="og:title"/>
+<meta content="How a sentence becomes tokens | AI Course" property="og:title"/>
 <meta content="A model does not read your words one by one. It splits text into pieces, then turns those pieces into integer IDs from a vocabulary. This lesson follows that path and explains why it sets the length limit and the bill." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/tokens/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">进门</span><span data-en="">Getting in</span> / Lesson 1</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
   <section class="course-hero">
-    <div class="kicker">Getting in · Lesson 1</div>
+    <div class="kicker">L01 · <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
     <h1><span data-zh="">一句话怎么被切成 Token</span><span data-en="">How a sentence becomes tokens</span></h1>
     <p class="deck"><span data-zh="">模型并不是逐字“读”你的话。它先把文本切成片段，再把片段换成词表里的整数 ID。这一课只讲清这条路径，以及它为什么决定长度和账单。</span><span data-en="">A model does not read your words one by one. It splits text into pieces, then turns those pieces into integer IDs from a vocabulary. This lesson follows that path and explains why it sets the length limit and the bill.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>6</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">进门</span><span data-en="">Getting in</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">你输入的是一句话</span><span data-en="">You type a sentence</span></h2></header>
       <div class="ch-body"><p><span data-zh="">你打下一句话，比如“今天天气怎么样”。对你来说，这是一串汉字；对模型来说，它首先要做的不是理解，而是把这句话变成内部能处理的形式。</span><span data-en="">You type a sentence, such as “How is the weather today?” To you it is a line of text; to the model, the first job is not understanding but turning it into a form it can work with.</span></p><p><span data-zh="">模型不直接读汉字，也不直接读字母。它要先经过分词器，把文本切成更小的片段。这一幕只看这一步：原话进去了，接下来会被拆开。</span><span data-en="">The model does not read characters or letters directly. A tokenizer first cuts the text into smaller pieces. This scene only shows that moment: the sentence goes in, and next it gets split.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一句话落进有问号的盒子，盒子外面写着“模型”。</span><span data-en="">A sentence drops into a box marked with a question mark; the box is labelled “model”.</span></p><code><span data-zh="">原话 → 等待切分</span><span data-en="">Input → waiting to split</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">第一步：切成片段</span><span data-en="">Step one: split it into pieces</span></h2></header>
       <div class="ch-body"><p><span data-zh="">切出来的片段叫 token，中文也叫词元。一个 token 大致相当于四分之一个英文单词，或一到两个汉字。这个比例只是经验值，不是固定换算表。</span><span data-en="">The pieces are called tokens. One token is roughly a quarter of an English word, or one to two Chinese characters. That ratio is a rule of thumb, not a fixed conversion table.</span></p><p><span data-zh="">切法由模型的词表和分词规则决定，不是按空格或标点随便切。一个长英文词可能被切成几块，一个中文词也可能跨字切开；具体怎么切，得看词表里有什么。</span><span data-en="">The split follows the model&#39;s vocabulary and tokenization rules, not spaces or punctuation at random. A long English word may become several pieces, and a Chinese word may be cut across characters; what you get depends on the vocabulary.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">彩色积木一块块弹出，每块下面带一个 token 编号。</span><span data-en="">Coloured blocks pop in one by one, each with a token number underneath.</span></p><code><span data-zh="">token ≠ 字数</span><span data-en="">token ≠ character count</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">第二步：片段映射成整数 ID</span><span data-en="">Step two: map each piece to an integer ID</span></h2></header>
       <div class="ch-body"><p><span data-zh="">每个片段会到词表里查到一个整数 ID。词表像一本编号字典：片段是词条，ID 是编号。</span><span data-en="">Each piece is looked up in the vocabulary and becomes an integer ID. Think of the vocabulary as a numbered dictionary: the piece is the entry, the ID is its number.</span></p><p><span data-zh="">模型真正处理的，是这串 ID，而不是你原来打的字。换一个模型，词表不同，同一句话的切法和编号都可能不同。这也是为什么不同模型对中文、代码、生僻词的友好度会不一样。</span><span data-en="">What the model actually processes is that string of IDs, not the characters you typed. Change the model, change the vocabulary, and both the split and the numbers may change. That is also why models differ in how friendly they are to Chinese, code and rare words.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">积木排成一列，逐块翻面变成数字 ID。</span><span data-en="">The blocks line up and flip one by one into numeric IDs.</span></p><code><span data-zh="">文本 → token → ID</span><span data-en="">Text → token → ID</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">指令、资料、回答，共用同一个窗口</span><span data-en="">Instructions, sources and the answer share one window</span></h2></header>
       <div class="ch-body"><p><span data-zh="">一条请求里，你的指令、你给的资料、模型准备给出的回答，共用同一个上下文窗口。窗口是一次能看见的 token 上限。</span><span data-en="">In one request, your instructions, the sources you provide and the answer the model is about to produce all share the same context window. The window is the token ceiling for that one look.</span></p><p><span data-zh="">所以“答案很长”也会占掉预算，不只是资料占。如果你把资料塞满窗口，模型就没有位置生成回答了。窗口的细节下一课讲，这里先记住：三份内容一起算。</span><span data-en="">So a long answer also spends the budget, not just long sources. If you fill the window with documents, there is no room left for the reply. The details come in the next lesson; for now, remember that all three parts count together.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条横向预算条，三段颜色分别代表指令、资料、回答。</span><span data-en="">A horizontal budget bar with three coloured segments: instructions, sources, answer.</span></p><code><span data-zh="">指令 + 资料 + 回答 ≤ 窗口</span><span data-en="">Instructions + sources + answer ≤ window</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">账单和长度限制都按 token 算</span><span data-en="">Billing and length limits count tokens</span></h2></header>
       <div class="ch-body"><p><span data-zh="">长度限制和 API 账单，通常都按 token 算，而不是按中文字数，也不是按“问了几次”。看到“上下文 8,000”这类标注时，说的是 token 数量，不是字数。</span><span data-en="">Length limits and API bills are usually measured in tokens, not in Chinese characters and not by the number of questions. When you see a label like “8,000 context”, it means tokens, not characters.</span></p><p><span data-zh="">服务商一般把输入 token 和输出 token 分开统计，具体价格以产品说明为准。所以同一个问题，换一种问法、换一个模型，token 数都可能变。</span><span data-en="">Providers usually count input tokens and output tokens separately; the product&#39;s own documentation defines the exact price. So the same question can use different numbers of tokens when phrased differently or sent to a different model.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">账单样张：输入 token、输出 token 两行，右侧是金额。</span><span data-en="">A sample bill with two rows: input tokens and output tokens, with amounts at the right.</span></p><code><span data-zh="">输入 token / 输出 token</span><span data-en="">input tokens / output tokens</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">学完这一节，你能说清两件事</span><span data-en="">After this lesson, you can explain two things</span></h2></header>
       <div class="ch-body"><p><span data-zh="">第一，token 是文本被切成的片段；第二，模型处理的是片段对应的 ID，不是原始字符。你不需要记住具体切法，但要能判断“这句话大概会占多少”。</span><span data-en="">First, a token is a piece of split text. Second, the model works on the IDs behind those pieces, not on the original characters. You do not need to memorise a particular split, but you should be able to judge roughly how much a sentence costs.</span></p><p><span data-zh="">下一节看窗口装不下时会发生什么：被截断的内容到底去哪了，为什么它和“记不住”不是一回事。</span><span data-en="">Next, see what happens when the window overflows: where the truncated content goes, and why that is different from “the model forgot”.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两个对勾亮起，然后镜头推向一扇写着“下一节”的门。</span><span data-en="">Two check marks light up, then the camera moves toward a door labelled “next lesson”.</span></p><code><span data-zh="">下一节：上下文窗口装不下时发生什么</span><span data-en="">Next: when the context window overflows</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">token 就是一个汉字，或一个英文单词。</span><span data-en="">A token is one Chinese character or one English word.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">只是大致经验：一个 token 约等于四分之一英文单词，或一到两个汉字。真实切法由词表决定。</span><span data-en="">Only a rough guide: one token is about a quarter of an English word or one to two Chinese characters. The real split is decided by the vocabulary.</span></p></div>
   </div><div class="mis">
@@ -250,13 +268,10 @@
     <div class="mis-no"><b>× <span data-zh="">按中文字数收费，或者按问了几次收费。</span><span data-en="">Billing is by character count, or by the number of questions.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">通常按输入与输出 token 分别统计；具体规则看产品说明。</span><span data-en="">Providers usually count input and output tokens separately; check the product&#39;s own rules.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>Text → pieces (tokens) → vocabulary IDs → model processing.</li><li>The vocabulary decides the split; change the model and both split and IDs may change.</li><li>Length and billing are measured in tokens, usually with input and output counted separately.</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Text → pieces (tokens) → vocabulary IDs → model processing.</li><li>The vocabulary decides the split; change the model and both split and IDs may change.</li><li>Length and billing are measured in tokens, usually with input and output counted separately.</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/guide/%E5%AE%83%E9%80%90%E5%AD%97%E8%AF%BB%E6%87%82%E4%BD%A0%E7%9A%84%E6%96%87%E5%AD%97/"><span data-zh="">它逐字读懂你的文字</span><span data-en="">It reads your words one by one</span></a></li><li><a href="https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/"><span data-zh="">上下文窗口越大越好</span><span data-en="">Is a bigger context window always better?</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener"><span data-zh="">Anthropic 官方：Token 计数</span><span data-en="">Anthropic: token counting</span></a><small>Anthropic · official</small></li><li><a href="https://huggingface.co/learn/nlp-course/zh-CN/chapter2/4" rel="noopener"><span data-zh="">Hugging Face 分词器课程</span><span data-en="">Hugging Face tokenizers course</span></a><small>Hugging Face · official</small></li><li><a href="https://arxiv.org/abs/1508.07909" rel="noopener"><span data-zh="">BPE 原论文：Subword Units</span><span data-en="">BPE paper: Subword Units</span></a><small>Sennrich et al. · paper</small></li><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">站内术语：Token</span><span data-en="">Internal term: Token</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%AF%8D%E8%A1%A8/" rel="noopener"><span data-zh="">站内术语：词表</span><span data-en="">Internal term: Vocabulary</span></a><small>学 AI · internal</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E5%AE%83%E9%80%90%E5%AD%97%E8%AF%BB%E6%87%82%E4%BD%A0%E7%9A%84%E6%96%87%E5%AD%97/"><span data-zh="">它逐字读懂你的文字</span><span data-en="">It reads your words one by one</span></a></li><li><a href="https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/"><span data-zh="">上下文窗口越大越好</span><span data-en="">Is a bigger context window always better?</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener"><span data-zh="">Anthropic 官方：Token 计数</span><span data-en="">Anthropic: token counting</span></a><small>Anthropic · official</small></li><li><a href="https://huggingface.co/learn/nlp-course/zh-CN/chapter2/4" rel="noopener"><span data-zh="">Hugging Face 分词器课程</span><span data-en="">Hugging Face tokenizers course</span></a><small>Hugging Face · official</small></li><li><a href="https://arxiv.org/abs/1508.07909" rel="noopener"><span data-zh="">BPE 原论文：Subword Units</span><span data-en="">BPE paper: Subword Units</span></a><small>Sennrich et al. · paper</small></li><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">站内术语：Token</span><span data-en="">Internal term: Token</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%AF%8D%E8%A1%A8/" rel="noopener"><span data-zh="">站内术语：词表</span><span data-en="">Internal term: Vocabulary</span></a><small>学 AI · internal</small></li></ul>
       <div class="lesson-nav">
     <span></span>
     <a class="next" href="../models-products/"><span>Next →</span><b>Models, products and the edge of what they can do</b></a>
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
