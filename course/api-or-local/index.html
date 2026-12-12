@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>API 还是本地：一张判断表 | AI 入门课</title>
+<title>API 还是本地：一张判断表 | AI 课程</title>
 <meta content="没有一概而论的更优解。把任务、数据、用量、质量、运维和退出六项排成一张表，给每项打分，答案通常会自己浮现。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/course/api-or-local/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="API 还是本地：一张判断表 | AI 入门课" property="og:title"/>
+<meta content="API 还是本地：一张判断表 | AI 课程" property="og:title"/>
 <meta content="没有一概而论的更优解。把任务、数据、用量、质量、运维和退出六项排成一张表，给每项打分，答案通常会自己浮现。" property="og:description"/>
 <meta content="https://learn.specul.com/course/api-or-local/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">选得对</span><span data-en="">Choosing well</span> / 第 22 课</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
   <section class="course-hero">
-    <div class="kicker">选得对 · 第 22 课</div>
+    <div class="kicker">L22 · <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
     <h1><span data-zh="">API 还是本地：一张判断表</span><span data-en="">API or local: one decision sheet</span></h1>
     <p class="deck"><span data-zh="">没有一概而论的更优解。把任务、数据、用量、质量、运维和退出六项排成一张表，给每项打分，答案通常会自己浮现。</span><span data-en="">There is no universal winner. Put task, data, volume, quality, operations and exit into one sheet, score each, and the answer usually appears on its own.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">选得对</span><span data-en="">Choosing well</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">先写任务，再谈方案</span><span data-en="">Write the task before the options</span></h2></header>
       <div class="ch-body"><p><span data-zh="">判断表第一列不是「哪个技术更好」，而是「我要做的任务是什么、验收条件是什么」。同一个工具对不同任务的答案可以完全相反。</span><span data-en="">The first column is not “which technology is better” but “what is my task and acceptance test”. The same tool can get opposite verdicts for different tasks.</span></p><p><span data-zh="">把任务写成一两句能被复核的话，后面五项评分才有意义。</span><span data-en="">Write the task as one or two reviewable sentences; only then do the other five scores mean anything.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张判断表，最左列是任务描述，后面五列留空。</span><span data-en="">A decision sheet with the task in the first column and five blank columns after.</span></p><code><span data-zh="">任务与验收 → 再评分</span><span data-en="">task and acceptance → then score</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">六项标准怎么打分</span><span data-en="">How to score the six criteria</span></h2></header>
       <div class="ch-body"><p><span data-zh="">任务覆盖：能不能稳定达到验收条件。数据：留存与地域是否可接受。用量：固定成本能否摊薄。质量：在自己的题目上是否够用。</span><span data-en="">Task coverage: can it meet acceptance reliably. Data: are retention and region acceptable. Volume: can fixed cost be amortised. Quality: is it good enough on your own questions.</span></p><p><span data-zh="">运维：有没有人管和多久能恢复。退出：数据、配置、评测能否带走。每项按 1 到 5 分，写下理由而不是只写分数。</span><span data-en="">Operations: who maintains it and how fast it recovers. Exit: can data, configuration and evaluations leave. Score each 1–5 and write the reason, not just the number.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">六行评分表，每行有分数和一句理由。</span><span data-en="">A six-row score sheet with a number and a short reason in each row.</span></p><code><span data-zh="">覆盖 / 数据 / 用量 / 质量 / 运维 / 退出</span><span data-en="">coverage / data / volume / quality / ops / exit</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">倾向 API 的条件</span><span data-en="">Conditions that favour API</span></h2></header>
       <div class="ch-body"><p><span data-zh="">用量波动大、任务需要最强模型、没有运维人手、数据本身不敏感、需要快速上线。这些条件叠加时，API 通常更合适。</span><span data-en="">Volatile volume, a need for the strongest model, no operations staff, non-sensitive data and a fast launch. Together these usually favour API.</span></p><p><span data-zh="">代价是单价随用量增长、模型可能由服务商单方面更新、退出要做迁移。采用之初就把提示存成纯文本。</span><span data-en="">The price is per-token spend, provider-side model changes and a migration at exit. Keep prompts as plain text from day one.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张 API 卡片，五个有利条件亮起，三个代价列在背面。</span><span data-en="">An API card with five favourable lights and three costs listed on the back.</span></p><code><span data-zh="">量小、要强、没人管 → API</span><span data-en="">small volume, top quality, no ops → API</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">倾向本地的条件</span><span data-en="">Conditions that favour local</span></h2></header>
       <div class="ch-body"><p><span data-zh="">用量稳定且高、数据不能出网、任务对特定模型足够满意、团队能承担运维、许可允许。这些条件叠加时，本地才可能划算。</span><span data-en="">Steady high volume, data that cannot leave, a task well served by a particular model, a team able to operate it and a permitting licence. Together these may make local worthwhile.</span></p><p><span data-zh="">代价是硬件投入、显存与带宽约束、升级与安全都要自己负责。别忘了把人力算进成本。</span><span data-en="">The price is hardware, memory and bandwidth limits, plus upgrades and security on your shoulders. Remember to count human time.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一台本地机器，五个有利条件亮起，四个代价列在旁边。</span><span data-en="">A local machine with five favourable lights and four costs beside it.</span></p><code><span data-zh="">量大、敏感、能运维 → 本地</span><span data-en="">high volume, sensitive data, ops ready → local</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">混合方案常常更现实</span><span data-en="">A hybrid is often more realistic</span></h2></header>
       <div class="ch-body"><p><span data-zh="">敏感步骤本地做，创意或难题走 API；日常用本地小模型，复杂任务才升级。很多团队最后落在这种分层上。</span><span data-en="">Sensitive steps locally, creative or hard cases through API; a small local model for routine work and an upgrade for complex tasks. Many teams end up with layers.</span></p><p><span data-zh="">分层的前提是接口统一、记录完整，否则两套系统的结果没法比较，出问题也难定位。</span><span data-en="">Layering requires common interfaces and complete records, or the two systems cannot be compared and failures are hard to locate.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个任务分流到本机与云端两条路径，结果汇入同一张记录表。</span><span data-en="">A task splits to local and cloud paths; results meet in one record sheet.</span></p><code><span data-zh="">分层 ≠ 混乱</span><span data-en="">layered ≠ chaotic</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">写下依据，留好反转条件</span><span data-en="">Write the reasoning and the reversal conditions</span></h2></header>
       <div class="ch-body"><p><span data-zh="">决策记录里除了结论，还要写「什么情况下会改主意」：用量涨到多少、价格变到多少、数据要求怎么变。这样以后复盘有据可依。</span><span data-en="">Besides the verdict, write “what would change my mind”: at what volume, price or data requirement. Then a later review has something to stand on.</span></p><p><span data-zh="">下一课把公开基准变成自己的验收题，让你的评分 column 有真实数据支撑。</span><span data-en="">Next, turn public benchmarks into your own acceptance set so those score columns rest on real data.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张决策记录卡，底部写着「若……则重评」。</span><span data-en="">A decision record card with “if … then reconsider” at the bottom.</span></p><code><span data-zh="">下一课：把基准变成自己的验收题</span><span data-en="">Next: turn benchmarks into your own acceptance set</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">本地一定比 API 省钱。</span><span data-en="">Local is always cheaper than API.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">取决于用量、硬件摊销和运维人力，存在交叉点。</span><span data-en="">It depends on volume, amortisation and operations time; there is a crossover point.</span></p></div>
   </div><div class="mis">
@@ -250,13 +268,10 @@
     <div class="mis-no"><b>× <span data-zh="">一旦选定就不用再评。</span><span data-en="">Once chosen, no need to re-evaluate.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">用量、价格、模型和条款都会变，要设复核触发条件。</span><span data-en="">Volume, price, model and terms all change; set review triggers.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>先写任务和验收，再用六项标准打分。</li><li>API 偏轻量与弹性，本地偏高用量与数据可控。</li><li>决策记录要写依据，也要写反转条件。</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>先写任务和验收，再用六项标准打分。</li><li>API 偏轻量与弹性，本地偏高用量与数据可控。</li><li>决策记录要写依据，也要写反转条件。</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/"><span data-zh="">术语：迁移评估</span><span data-en="">Term: migration assessment</span></a></li><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/"><span data-zh="">术语：开源模型</span><span data-en="">Term: open model</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/" rel="noopener"><span data-zh="">站内术语：迁移评估</span><span data-en="">Internal term: migration assessment</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">站内术语：许可证</span><span data-en="">Internal term: licence</span></a><small>学 AI · internal</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/"><span data-zh="">术语：迁移评估</span><span data-en="">Term: migration assessment</span></a></li><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/"><span data-zh="">术语：开源模型</span><span data-en="">Term: open model</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/" rel="noopener"><span data-zh="">站内术语：迁移评估</span><span data-en="">Internal term: migration assessment</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">站内术语：许可证</span><span data-en="">Internal term: licence</span></a><small>学 AI · internal</small></li></ul>
       <div class="lesson-nav">
     <a href="../licence-data-exit/"><span>← 上一课</span><b>许可证、数据与退出</b></a>
     <a class="next" href="../own-acceptance-set/"><span>下一课 →</span><b>把基准变成自己的验收题</b></a>
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
