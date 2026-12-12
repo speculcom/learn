@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Models, products and the edge of what they can do | AI Primer</title>
+<title>Models, products and the edge of what they can do | AI Course</title>
 <meta content="The chat site you open and the model that generates the text behind it are not the same thing. The interface, history, web access and guardrails are added by the product. Mix the two up and you will mistake a product&#39;s limit for the model&#39;s ceiling." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/models-products/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Models, products and the edge of what they can do | AI Primer" property="og:title"/>
+<meta content="Models, products and the edge of what they can do | AI Course" property="og:title"/>
 <meta content="The chat site you open and the model that generates the text behind it are not the same thing. The interface, history, web access and guardrails are added by the product. Mix the two up and you will mistake a product&#39;s limit for the model&#39;s ceiling." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/models-products/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">进门</span><span data-en="">Getting in</span> / Lesson 2</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
   <section class="course-hero">
-    <div class="kicker">Getting in · Lesson 2</div>
+    <div class="kicker">L02 · <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
     <h1><span data-zh="">模型、产品与能力边界</span><span data-en="">Models, products and the edge of what they can do</span></h1>
     <p class="deck"><span data-zh="">你打开的聊天网站，和它背后那个生成文字的模型，不是同一个东西。界面、历史、联网和护栏都是产品加上去的。分不清这两层，就会把产品的限制当成模型的极限。</span><span data-en="">The chat site you open and the model that generates the text behind it are not the same thing. The interface, history, web access and guardrails are added by the product. Mix the two up and you will mistake a product&#39;s limit for the model&#39;s ceiling.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>6</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">进门</span><span data-en="">Getting in</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">你打开的是产品，不是模型</span><span data-en="">You open a product, not a model</span></h2></header>
       <div class="ch-body"><p><span data-zh="">打开一个聊天网站，输入问题，看到回答。这一整套体验叫 AI 产品。背后那个负责生成文字的模型，是另一层。把两层分开，是理解后面所有问题的前提。</span><span data-en="">You open a chat site, type a question and see an answer. That whole experience is an AI product. The model that generates the words sits behind it, in a different layer. Telling the two apart is the first step to everything that follows.</span></p><p><span data-zh="">产品可以有账号、历史记录、上传按钮和联网开关；模型本身接收的是一段 token 序列，输出的是下一段 token。界面里你看到的许多能力，都是产品层加上去的。</span><span data-en="">A product can have accounts, history, upload buttons and a web switch. The model itself receives a sequence of tokens and outputs the next tokens. Much of what you see in the interface is added by the product layer.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两层透明盒子：上层是网站界面，下层是模型；箭头从上层通到下层。</span><span data-en="">Two transparent boxes: the site interface above, the model below, with an arrow between them.</span></p><code><span data-zh="">产品（界面）≠ 模型（生成）</span><span data-en="">product (interface) ≠ model (generation)</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">模型层：权重加一次推理</span><span data-en="">The model layer: weights plus one inference</span></h2></header>
       <div class="ch-body"><p><span data-zh="">模型这一层，本质是一组训练好的参数和一次计算。你把 token 序列送进去，它按学到的方式算出下一个 token 的概率分布，再采样出下一个 token，如此反复。</span><span data-en="">The model layer is essentially a set of trained parameters plus a computation. You send in a token sequence; it computes a probability distribution for the next token, samples one, and repeats.</span></p><p><span data-zh="">它不会自己去网页上查当天新闻，也不会记住你上周说过什么，除非有人把那些内容放进它的输入里。这不是它「懒」，而是这一层就只做这件事。</span><span data-en="">It will not fetch today&#39;s news by itself, nor remember what you said last week, unless someone puts that material into its input. That is not laziness; it is simply all this layer does.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一排 token 进入模型盒，另一个 token 从另一侧产出。</span><span data-en="">A row of tokens enters the model box and one token comes out the other side.</span></p><code><span data-zh="">输入 token → 模型 → 下一个 token</span><span data-en="">input tokens → model → next token</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">产品层：把模型包成能用的东西</span><span data-en="">The product layer: wrapping a model into something usable</span></h2></header>
       <div class="ch-body"><p><span data-zh="">产品层负责你能看见和能操作的一切：登录、保存对话、上传文件、连接网页搜索、调用外部工具、限制输出长度，以及在答案旁标注来源。</span><span data-en="">The product layer owns everything you can see and touch: signing in, saving conversations, uploading files, connecting web search, calling external tools, limiting output length and marking sources beside an answer.</span></p><p><span data-zh="">所以「这个助手能读我的 PDF」说的是产品，不是模型。产品先把 PDF 解析成文字、切成片段、检索出相关部分，再把它们塞进模型的上下文。模型只看到最后那段文字。</span><span data-en="">So “this assistant can read my PDF” is a statement about the product. The product parses the PDF, splits it, retrieves relevant parts and puts them into the model&#39;s context. The model only sees the resulting text.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">产品层像一圈外壳，包含上传、检索、历史、护栏四个小模块，围着中间的模型。</span><span data-en="">The product layer is a shell with four small modules: upload, retrieval, history and guardrails, wrapped around the model.</span></p><code><span data-zh="">上传 / 检索 / 历史 / 护栏 → 模型</span><span data-en="">upload / retrieval / history / guardrails → model</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">能力边界：给定条件下什么做不到</span><span data-en="">Capability boundary: what it cannot do under the conditions</span></h2></header>
       <div class="ch-body"><p><span data-zh="">谈「模型能不能」时，一定要带上条件。没有联网和检索，它不能保证最新事实；没有计算器或代码工具，它算长乘法容易出错；没有可靠出处，它说的数字和引文不能当证据。</span><span data-en="">Any claim about what a model can do needs conditions attached. Without web access or retrieval it cannot guarantee current facts; without a calculator or code tool it is prone to errors in long arithmetic; without reliable sources its numbers and quotations are not evidence.</span></p><p><span data-zh="">这些限制不等于「模型没用」，它们只是划出了必须人工核对的区域。判断一个说法时，先问这句话有没有来源、有没有工具支持、有没有被产品层改写过。</span><span data-en="">These limits do not make the model useless; they mark the areas that need human checking. When judging a claim, ask first whether it has a source, whether a tool supported it and whether the product layer rewrote it.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个圆形边界，圆内标「可直接参考」，圆外标「需核对」。</span><span data-en="">A circle: inside labelled “usable directly”, outside labelled “needs checking”.</span></p><code><span data-zh="">流畅 ≠ 有据可查</span><span data-en="">fluent ≠ verifiable</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">同一个模型，不同产品里表现不同</span><span data-en="">The same model can behave differently in different products</span></h2></header>
       <div class="ch-body"><p><span data-zh="">两个产品接入同一个模型，回答却可能一个简洁、一个啰嗦，一个愿意回答、一个频繁拒绝。差别通常来自提示模板、检索内容、历史记录长度和护栏策略，而不是模型权重变了。</span><span data-en="">Two products using the same model may give one short answer and one long one; one answers freely and the other refuses often. The difference usually comes from the prompt template, retrieved content, history length and guardrail policy, not from changed weights.</span></p><p><span data-zh="">所以比较产品时，不要只看「用的什么模型」。还要看它把什么资料喂给模型、允许模型调用什么工具、出错时有没有提示。</span><span data-en="">So when comparing products, do not look only at which model they use. Look at what material they feed it, which tools they let it call and whether errors are surfaced to you.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个模型盒接到两个不同外壳，输出两个不同形状的答案卡。</span><span data-en="">One model box connected to two different shells, producing two differently shaped answer cards.</span></p><code><span data-zh="">同模型 ≠ 同体验</span><span data-en="">same model ≠ same experience</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">判断时先问这是哪一层</span><span data-en="">Ask which layer you are looking at</span></h2></header>
       <div class="ch-body"><p><span data-zh="">以后遇到任何 AI 功能，先做一次分层：这件事是模型算出来的，还是产品查出来、拼上去的？这个习惯会让你很快看清宣传语里哪些是能力，哪些只是包装。</span><span data-en="">For any AI feature, start by separating the layers: did the model compute this, or did the product look it up and paste it in? That habit quickly reveals which claims are capabilities and which are packaging.</span></p><p><span data-zh="">下一课看提示词：既然指令、资料和回答都共用窗口，怎么把话说清楚才不会浪费这个有限空间。</span><span data-en="">Next comes prompts: since instructions, sources and the answer share one window, how do you phrase things so you do not waste that limited space?</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个放大镜落在两层盒子的分界线上。</span><span data-en="">A magnifying glass on the boundary line between the two boxes.</span></p><code><span data-zh="">下一课：提示词怎么把话说清楚</span><span data-en="">Next: how to phrase a prompt clearly</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">模型不知道最新新闻，说明它坏了。</span><span data-en="">The model does not know today&#39;s news, so it is broken.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">知识截止由训练时点决定，不是故障。要最新信息，需要产品层接检索或联网。</span><span data-en="">The knowledge cutoff follows from training time, not a fault. Current information needs retrieval or web access added by the product.</span></p></div>
   </div><div class="mis">
@@ -250,13 +268,10 @@
     <div class="mis-no"><b>× <span data-zh="">模型说不会，就说明没人能做到。</span><span data-en="">If the model says it cannot, nobody can.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">拒绝可能来自护栏、提示措辞或条件缺失，不等于能力的绝对上限。</span><span data-en="">A refusal may come from guardrails, phrasing or missing conditions; it is not an absolute ceiling on ability.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>The product is the whole service; the model is the layer that generates content.</li><li>Web access, uploads, history and guardrails are product features, not built into the model.</li><li>State the conditions before claiming a capability; fluency is not evidence.</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>The product is the whole service; the model is the layer that generates content.</li><li>Web access, uploads, history and guardrails are product features, not built into the model.</li><li>State the conditions before claiming a capability; fluency is not evidence.</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/"><span data-zh="">指南：AI 产品 vs AI 模型</span><span data-en="">Guide: AI product vs AI model</span></a></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/"><span data-zh="">指南：能力边界</span><span data-en="">Guide: capability boundary</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">站内术语：AI 产品 vs AI 模型</span><span data-en="">Internal term: AI product vs AI model</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">站内术语：能力边界</span><span data-en="">Internal term: capability boundary</span></a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/" rel="noopener"><span data-zh="">Anthropic 文档首页</span><span data-en="">Anthropic documentation</span></a><small>Anthropic · official</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/"><span data-zh="">指南：AI 产品 vs AI 模型</span><span data-en="">Guide: AI product vs AI model</span></a></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/"><span data-zh="">指南：能力边界</span><span data-en="">Guide: capability boundary</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">站内术语：AI 产品 vs AI 模型</span><span data-en="">Internal term: AI product vs AI model</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">站内术语：能力边界</span><span data-en="">Internal term: capability boundary</span></a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/" rel="noopener"><span data-zh="">Anthropic 文档首页</span><span data-en="">Anthropic documentation</span></a><small>Anthropic · official</small></li></ul>
       <div class="lesson-nav">
     <a href="../tokens/"><span>← Previous</span><b>How a sentence becomes tokens</b></a>
     <a class="next" href="../clear-prompts/"><span>Next →</span><b>How to phrase a prompt clearly</b></a>
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
