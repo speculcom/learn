@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>跑起来以后看成本与延迟 | AI 入门课</title>
+<title>跑起来以后看成本与延迟 | AI 课程</title>
 <meta content="本地不花钱调用 API，但硬件、电费、维护和机会成本都是真的。这一课把两边放到同一张表里，并用延迟和吞吐区分体验与费用。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/course/cost-and-latency/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="跑起来以后看成本与延迟 | AI 入门课" property="og:title"/>
+<meta content="跑起来以后看成本与延迟 | AI 课程" property="og:title"/>
 <meta content="本地不花钱调用 API，但硬件、电费、维护和机会成本都是真的。这一课把两边放到同一张表里，并用延迟和吞吐区分体验与费用。" property="og:description"/>
 <meta content="https://learn.specul.com/course/cost-and-latency/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">跑起来</span><span data-en="">Running it</span> / 第 20 课</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
   <section class="course-hero">
-    <div class="kicker">跑起来 · 第 20 课</div>
+    <div class="kicker">L20 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
     <h1><span data-zh="">跑起来以后看成本与延迟</span><span data-en="">Cost and latency once it runs</span></h1>
     <p class="deck"><span data-zh="">本地不花钱调用 API，但硬件、电费、维护和机会成本都是真的。这一课把两边放到同一张表里，并用延迟和吞吐区分体验与费用。</span><span data-en="">Local inference pays no API bill, but hardware, power, maintenance and opportunity cost are real. This lesson puts both sides in one table and separates experience from expense using latency and throughput.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">跑起来</span><span data-en="">Running it</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">免费的只是 API 账单</span><span data-en="">Only the API bill is free</span></h2></header>
       <div class="ch-body"><p><span data-zh="">本地推理不按 token 付钱，但显卡是买来的，电是要交的，机器要有人维护，出问题要有人排查。这些都是成本。</span><span data-en="">Local inference has no per-token bill, but the card was purchased, power is paid for, machines need upkeep and failures need someone to diagnose them. All of that costs.</span></p><p><span data-zh="">正确问法不是「本地免费吗」，而是「以我的使用量，哪种总成本更低」。</span><span data-en="">The right question is not “is local free” but “at my usage level, which has the lower total cost”.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张本地账单：硬件、电力、运维、时间四项。</span><span data-en="">A local bill with four lines: hardware, power, operations, time.</span></p><code><span data-zh="">零 API 费 ≠ 零成本</span><span data-en="">no API fee ≠ no cost</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">固定成本与变动成本</span><span data-en="">Fixed and variable costs</span></h2></header>
       <div class="ch-body"><p><span data-zh="">本地以固定成本为主：硬件一次投入，之后电费随使用变化。API 以变动成本为主：用多少付多少，没有前期硬件投入。</span><span data-en="">Local is mostly fixed cost: hardware upfront, power varying with use. API is mostly variable: pay as you go with no hardware purchase.</span></p><p><span data-zh="">所以量小的时候 API 通常划算；量稳定且很大时，本地才可能摊薄固定成本。中间有一个交叉点。</span><span data-en="">So at low volume API usually wins; at steady high volume local may amortise the fixed cost. There is a crossover point.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两条成本曲线随用量交叉，交点被圈出。</span><span data-en="">Two cost curves cross as volume grows; the crossing point is circled.</span></p><code><span data-zh="">用量决定谁更省</span><span data-en="">volume decides which is cheaper</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">延迟不是一个数</span><span data-en="">Latency is not one number</span></h2></header>
       <div class="ch-body"><p><span data-zh="">首 token 延迟决定「多久开始出字」，吞吐决定「后面出得多快」。聊天体验主要看前者，批量任务主要看后者。</span><span data-en="">Time to first token decides how soon text appears; throughput decides how fast the rest arrives. Chat experience depends on the first, batch jobs on the second.</span></p><p><span data-zh="">本地首 token 可能很快，但如果带宽低，整体吞吐跟不上；云端可能排队等首字，出字后很快。两种体验不一样。</span><span data-en="">A local run may start quickly but stream slowly on low bandwidth; a cloud service may queue before the first token then stream fast. These are different experiences.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两条时间轴：一条先快后慢，一条先慢后快。</span><span data-en="">Two timelines: one fast then slow, the other slow then fast.</span></p><code><span data-zh="">首字时间 / 每秒 token</span><span data-en="">time to first token / tokens per second</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">把运维算进去</span><span data-en="">Count operations too</span></h2></header>
       <div class="ch-body"><p><span data-zh="">模型升级、驱动兼容、显存不足排查、服务重启、备份恢复，都要花时间。自用一台机器和稳定服务几十个人，运维量完全不是一个级别。</span><span data-en="">Upgrades, driver compatibility, memory troubleshooting, restarts and backups all take time. Maintaining one personal machine is very different from keeping a service stable for dozens of people.</span></p><p><span data-zh="">把这段时间折成人力成本，才算看清自托管的真实代价。</span><span data-en="">Convert that time into staff cost and the true price of self-hosting comes into view.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个运维清单：升级、驱动、故障、备份，每行标着工时。</span><span data-en="">An operations checklist: upgrades, drivers, incidents, backups, each with hours.</span></p><code><span data-zh="">人力也是成本</span><span data-en="">human time is a cost</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">除了钱还有别的</span><span data-en="">More than money</span></h2></header>
       <div class="ch-body"><p><span data-zh="">本地跑的好处还包括数据不出网、可定制、没有服务商变更模型的风险；代价是你要自己承担稳定性、安全和升级。</span><span data-en="">Local hosting also keeps data in-house, allows customisation and avoids a provider changing the model under you; the price is owning stability, security and upgrades.</span></p><p><span data-zh="">把这些非价格因素列出来，和成本表放在一起，才是完整判断。</span><span data-en="">List these non-price factors beside the cost table for a complete judgement.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张天平：左边成本，右边数据、可控、稳定。</span><span data-en="">A balance scale: cost on one side, data, control and stability on the other.</span></p><code><span data-zh="">成本 + 可控 + 责任</span><span data-en="">cost + control + responsibility</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">进最后一段：做决定</span><span data-en="">Into the final stage: making the decision</span></h2></header>
       <div class="ch-body"><p><span data-zh="">成本算清了，还要看许可证、数据去向、退出方式和锁定风险。第六段把这些收成一张判断表，并以结课项目收尾。</span><span data-en="">With costs clear, licences, data handling, exit and lock-in remain. Stage six folds these into a decision table and ends with a capstone project.</span></p><p><span data-zh="">下一课先看许可证、数据与退出：用了以后能不能带走。</span><span data-en="">Next: licences, data and exit — can you take it with you afterwards?</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张成本表被放进更大的决策板，旁边还有四张待填卡。</span><span data-en="">A cost table sits on a larger decision board with four blank cards beside it.</span></p><code><span data-zh="">下一课：许可证、数据与退出</span><span data-en="">Next: licence, data and exit</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">开源模型不用付费，所以一定更省。</span><span data-en="">Open models are free, so always cheaper.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">权重免费不等于总成本为零，硬件、电费、运维和时间都要算。</span><span data-en="">Free weights do not mean zero total cost; hardware, power, operations and time all count.</span></p></div>
   </div><div class="mis">
@@ -250,16 +268,13 @@
     <div class="mis-no"><b>× <span data-zh="">按 API 单价就能算出总成本。</span><span data-en="">API unit price gives total cost.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">还要算输入输出比例、重试、历史长度和失败调用；本地则要算固定成本摊销。</span><span data-en="">Also count input/output mix, retries, history length and failed calls; local needs fixed-cost amortisation.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>本地省的是 API 账单，不是全部成本。</li><li>固定成本与变动成本的比较取决于实际用量。</li><li>首 token 延迟和吞吐是两种体验指标。</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>本地省的是 API 账单，不是全部成本。</li><li>固定成本与变动成本的比较取决于实际用量。</li><li>首 token 延迟和吞吐是两种体验指标。</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/guide/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E4%B8%80%E5%AE%9A%E6%9B%B4%E7%9C%81%E9%92%B1/"><span data-zh="">指南：开源模型一定更省钱</span><span data-en="">Guide: open models are always cheaper</span></a></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E6%89%98%E7%AE%A1%E6%88%90%E6%9C%AC/"><span data-zh="">术语：自托管成本</span><span data-en="">Term: self-hosting cost</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E6%89%98%E7%AE%A1%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：自托管成本</span><span data-en="">Internal term: self-hosting cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E4%B8%80%E5%AE%9A%E6%9B%B4%E7%9C%81%E9%92%B1/" rel="noopener"><span data-zh="">站内指南：开源模型一定更省钱</span><span data-en="">Internal guide: open models are always cheaper</span></a><small>学 AI · internal</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E4%B8%80%E5%AE%9A%E6%9B%B4%E7%9C%81%E9%92%B1/"><span data-zh="">指南：开源模型一定更省钱</span><span data-en="">Guide: open models are always cheaper</span></a></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E6%89%98%E7%AE%A1%E6%88%90%E6%9C%AC/"><span data-zh="">术语：自托管成本</span><span data-en="">Term: self-hosting cost</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E6%89%98%E7%AE%A1%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：自托管成本</span><span data-en="">Internal term: self-hosting cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E4%B8%80%E5%AE%9A%E6%9B%B4%E7%9C%81%E9%92%B1/" rel="noopener"><span data-zh="">站内指南：开源模型一定更省钱</span><span data-en="">Internal guide: open models are always cheaper</span></a><small>学 AI · internal</small></li></ul>
       <div class="lesson-nav">
     <a href="../minimal-local-chain/"><span>← 上一课</span><b>在自己机器上跑通最小链路</b></a>
-    <a class="next" href="../licence-data-exit/"><span>下一课 →</span><b>许可证、数据与退出</b></a>
+    <a class="next" href="../pretraining-data-engineering/"><span>下一课 →</span><b>预训练：数据工程</b></a>
   </div>
     </article>
     <aside class="rail">
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
