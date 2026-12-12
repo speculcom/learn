@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Where VRAM actually goes | AI Primer</title>
+<title>Where VRAM actually goes | AI Course</title>
 <meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context makes the second share grow fast. This lesson shows how to estimate it." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/where-vram-goes/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Where VRAM actually goes | AI Primer" property="og:title"/>
+<meta content="Where VRAM actually goes | AI Course" property="og:title"/>
 <meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context makes the second share grow fast. This lesson shows how to estimate it." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/where-vram-goes/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">跑起来</span><span data-en="">Running it</span> / Lesson 17</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
   <section class="course-hero">
-    <div class="kicker">Running it · Lesson 17</div>
+    <div class="kicker">L17 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
     <h1><span data-zh="">显存从哪里来</span><span data-en="">Where VRAM actually goes</span></h1>
     <p class="deck"><span data-zh="">本地跑模型前先算账：权重占一份，键值缓存占一份，运行时还要留余量。上下文越长，第二份涨得越快。这一课教你怎么估。</span><span data-en="">Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context makes the second share grow fast. This lesson shows how to estimate it.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">跑起来</span><span data-en="">Running it</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">三份占用，不是一个数</span><span data-en="">Three shares, not one number</span></h2></header>
       <div class="ch-body"><p><span data-zh="">打开显存监控，你会看到三类占用：模型权重、键值缓存、运行时的临时缓冲。只算权重，往往会低估。</span><span data-en="">A memory monitor shows three categories: model weights, the key-value cache and temporary runtime buffers. Counting only weights usually underestimates.</span></p><p><span data-zh="">权重在模型加载后就固定了，缓存随并发请求和上下文长度增长，临时缓冲用于计算和调度。</span><span data-en="">Weights are fixed once loaded; the cache grows with concurrent requests and context length; temporary buffers serve computation and scheduling.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个显存条被分成权重、缓存、缓冲三段，缓存段带增长箭头。</span><span data-en="">A memory bar split into weights, cache and buffers; the cache segment has a growth arrow.</span></p><code><span data-zh="">显存 = 权重 + 缓存 + 余量</span><span data-en="">VRAM = weights + cache + headroom</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">权重：精度决定基本盘</span><span data-en="">Weights: precision sets the baseline</span></h2></header>
       <div class="ch-body"><p><span data-zh="">每个参数用多少位存储，直接决定权重占用。常见的有 16 位、8 位、4 位；位数越少，模型越小，但可能带来质量损失。</span><span data-en="">How many bits each parameter uses directly sets the weight footprint. Common choices are 16, 8 and 4 bits; fewer bits mean a smaller model but possible quality loss.</span></p><p><span data-zh="">粗略估算可以用「参数量 × 每参数字节数」。一个 70 亿参数的模型用 16 位存储，权重约 14GB；换成 4 位约 3.5GB，还没算缓存。</span><span data-en="">A rough estimate is “parameter count × bytes per parameter”. A 7-billion model at 16 bits uses about 14GB for weights; at 4 bits about 3.5GB, before cache.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一模型以 16/8/4 位三种宽度显示，体积依次缩小。</span><span data-en="">The same model shown at 16, 8 and 4 bits, shrinking in size.</span></p><code><span data-zh="">参数量 × 每参数字节数</span><span data-en="">parameters × bytes per parameter</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">KV 缓存：随长度和并发增长</span><span data-en="">KV cache: growing with length and concurrency</span></h2></header>
       <div class="ch-body"><p><span data-zh="">生成每一个 token 时，模型把中间状态存起来给下一步用，这就是键值缓存。它随上下文长度线性增长，还随并发请求数叠加。</span><span data-en="">As each token is generated, the model stores intermediate states for the next step: the KV cache. It grows linearly with context length and stacks with concurrent requests.</span></p><p><span data-zh="">所以「八千上下文」和「十二万八千上下文」不只是数字不同，背后缓存差距巨大。有些架构用 MLA 等方法压缩这部分，但仍需留余量。</span><span data-en="">So “8k context” and “128k context” are not just different labels; the cache gap is large. Some architectures compress it with methods such as MLA, but headroom is still needed.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">缓存条随上下文长度从短变长，再随并发数复制成多条。</span><span data-en="">A cache bar grows with context length, then duplicates with concurrency.</span></p><code><span data-zh="">长度 × 并发 → 缓存</span><span data-en="">length × concurrency → cache</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">运行时余量不能省</span><span data-en="">Do not skip runtime headroom</span></h2></header>
       <div class="ch-body"><p><span data-zh="">加载模型、分词、计算注意力、写回结果都需要临时空间。显存刚好够权重加缓存时，进程往往直接失败，而不是变慢。</span><span data-en="">Loading, tokenising, computing attention and writing results all need temporary space. When memory only covers weights and cache, the process usually fails rather than slowing down.</span></p><p><span data-zh="">实践上先按权重加缓存估算，再留出一段余量；如果还要跑图形界面或别的程序，余量要更大。</span><span data-en="">In practice, estimate weights plus cache, then add headroom; if a graphical interface or other programs share the GPU, leave more.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条几乎满的显存条，最后一小段标「余量」并被点亮。</span><span data-en="">A nearly full memory bar; the last small segment labelled “headroom” lights up.</span></p><code><span data-zh="">算完记得留余量</span><span data-en="">always leave headroom</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">带宽决定生成速度</span><span data-en="">Bandwidth sets generation speed</span></h2></header>
       <div class="ch-body"><p><span data-zh="">逐 token 生成时，每步都要把权重读一遍。显存带宽越高，这一步越快。这就是为什么同样大小的模型在不同显卡上速度差很多。</span><span data-en="">Token-by-token generation reads the weights at every step. Higher memory bandwidth makes that step faster, which is why the same model runs very differently on different cards.</span></p><p><span data-zh="">显存容量决定「能不能跑」，带宽决定「跑多快」。两个问题要分开看。</span><span data-en="">Capacity decides whether it runs; bandwidth decides how fast. Keep the two questions separate.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条表示权重的数据流反复通过宽窄不同的管道。</span><span data-en="">A weight data stream repeatedly passes through pipes of different widths.</span></p><code><span data-zh="">容量 = 能不能，带宽 = 快不快</span><span data-en="">capacity = can it, bandwidth = how fast</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">算完账再决定部署</span><span data-en="">Do the arithmetic before deploying</span></h2></header>
       <div class="ch-body"><p><span data-zh="">如果算出来显存不够，选项有：换更小的模型、降精度量化、缩短上下文、减少并发，或者改用云端 API。</span><span data-en="">If the numbers do not fit, your options are a smaller model, lower-precision quantisation, shorter context, fewer concurrent requests or a cloud API.</span></p><p><span data-zh="">下一课讲量化：它怎么把体积压下来，又会怎样影响质量。</span><span data-en="">Next: quantisation — how it shrinks the model and what it may do to quality.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张显存预算表下方列出五个可选方案。</span><span data-en="">A memory budget sheet with five options listed beneath.</span></p><code><span data-zh="">下一课：量化：体积、速度与质量</span><span data-en="">Next: quantisation, size, speed and quality</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">显存够放权重就能跑。</span><span data-en="">Enough memory for weights is enough to run.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">还要留缓存和运行时余量，否则会直接失败。</span><span data-en="">Cache and runtime headroom are also needed, or the process fails.</span></p></div>
   </div><div class="mis">
@@ -250,13 +268,10 @@
     <div class="mis-no"><b>× <span data-zh="">显存越大，生成越快。</span><span data-en="">More VRAM means faster generation.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">容量决定能不能装下，速度主要看带宽和算力。</span><span data-en="">Capacity decides whether it fits; speed depends mainly on bandwidth and compute.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>VRAM goes to weights, the KV cache and runtime headroom.</li><li>Weights follow parameter count × precision; cache follows length × concurrency.</li><li>Capacity decides whether it runs; bandwidth decides how fast.</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>VRAM goes to weights, the KV cache and runtime headroom.</li><li>Weights follow parameter count × precision; cache follows length × concurrency.</li><li>Capacity decides whether it runs; bandwidth decides how fast.</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%98%BE%E5%AD%98/"><span data-zh="">术语：显存</span><span data-en="">Term: VRAM</span></a></li><li><a href="https://learn.specul.com/term/KV%20%E7%BC%93%E5%AD%98/"><span data-zh="">术语：KV 缓存</span><span data-en="">Term: KV cache</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%98%BE%E5%AD%98/" rel="noopener"><span data-zh="">站内术语：显存</span><span data-en="">Internal term: VRAM</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener"><span data-zh="">站内术语：KV 缓存</span><span data-en="">Internal term: KV cache</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener"><span data-zh="">站内术语：上下文窗口的代价</span><span data-en="">Internal term: cost of context window</span></a><small>学 AI · internal</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%98%BE%E5%AD%98/"><span data-zh="">术语：显存</span><span data-en="">Term: VRAM</span></a></li><li><a href="https://learn.specul.com/term/KV%20%E7%BC%93%E5%AD%98/"><span data-zh="">术语：KV 缓存</span><span data-en="">Term: KV cache</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%98%BE%E5%AD%98/" rel="noopener"><span data-zh="">站内术语：显存</span><span data-en="">Internal term: VRAM</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener"><span data-zh="">站内术语：KV 缓存</span><span data-en="">Internal term: KV cache</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener"><span data-zh="">站内术语：上下文窗口的代价</span><span data-en="">Internal term: cost of context window</span></a><small>学 AI · internal</small></li></ul>
       <div class="lesson-nav">
     <a href="../reading-benchmarks/"><span>← Previous</span><b>Reading benchmarks: what a leaderboard cannot tell you</b></a>
     <a class="next" href="../quantisation-tradeoffs/"><span>Next →</span><b>Quantisation: size, speed and quality</b></a>
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
