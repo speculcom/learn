@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>它为什么会一本正经地错 | AI 入门课</title>
+<title>它为什么会一本正经地错 | AI 课程</title>
 <meta content="模型输出的是「最可能接着出现的 token」，不是「被核实过的事实」。流畅和正确是两回事。这一课讲清几类常见的错法，以及每种错法对应的核对动作。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/course/confident-errors/" rel="canonical"/>
-<link href="https://learn.specul.com/course/" hreflang="zh-CN" rel="alternate"/>
-<link href="https://learn.specul.com/en/course/" hreflang="en" rel="alternate"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="它为什么会一本正经地错 | AI 入门课" property="og:title"/>
+<meta content="它为什么会一本正经地错 | AI 课程" property="og:title"/>
 <meta content="模型输出的是「最可能接着出现的 token」，不是「被核实过的事实」。流畅和正确是两回事。这一课讲清几类常见的错法，以及每种错法对应的核对动作。" property="og:description"/>
 <meta content="https://learn.specul.com/course/confident-errors/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=37d1072be69b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <script src="https://learn.specul.com/brand.js?v=37d1072be69b"></script>
-<style>
-:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
+<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
@@ -34,6 +31,7 @@
 .chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
 .ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
 .ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
+.ch-emoji{font-size:1.1em}
 .chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
 .ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
 .ch-body p:last-child{margin-bottom:0}
@@ -41,6 +39,21 @@
 .ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
 .ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
 .ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
+.code-expected b{color:var(--ink);flex:none;font-weight:600}
+.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
+.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
+.lesson-fig{margin:0 0 18px}
+.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
+.lesson-fig figcaption a{color:var(--cyan)}
 .block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
 .mis-grid{display:grid;gap:12px}
 .mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,6 +106,7 @@
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
 .stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
 .stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
+.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
 .lesson-card:hover{border-color:var(--brand-line)}
@@ -122,8 +136,7 @@
   .lesson-grid{grid-template-columns:1fr}
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
-}
-</style>
+}</style>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 
@@ -194,53 +207,58 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 入门课</span><span data-en="">AI Primer</span></a> / <span data-zh="">上手</span><span data-en="">Hands on</span> / 第 5 课</div>
+  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
   <section class="course-hero">
-    <div class="kicker">上手 · 第 5 课</div>
+    <div class="kicker">L05 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
     <h1><span data-zh="">它为什么会一本正经地错</span><span data-en="">Why it can sound right while being wrong</span></h1>
     <p class="deck"><span data-zh="">模型输出的是「最可能接着出现的 token」，不是「被核实过的事实」。流畅和正确是两回事。这一课讲清几类常见的错法，以及每种错法对应的核对动作。</span><span data-en="">The model outputs the tokens most likely to come next, not verified facts. Fluency and correctness are different things. This lesson covers the common ways it goes wrong and the check that fits each one.</span></p>
     <div class="meta-row">
       <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">上手</span><span data-en="">Hands on</span></span>
-      <span class="meta-pill"><span data-zh="">学完这一课</span><span data-en="">After this lesson</span></span>
+      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
     </div>
   </section>
-  <div class="note-bar"><span data-zh="">这一课的文字版已完成。视频版按同一份课程稿制作，稍后上线。</span><span data-en="">The reading version of this lesson is ready. The video version, built from the same source, is coming later.</span></div>
+  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
   <div class="layout">
     <article class="article">
+      
       
     <section class="chapter" id="s0">
       <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">它在预测下一个字，不是在查证</span><span data-en="">It predicts the next token, it does not verify</span></h2></header>
       <div class="ch-body"><p><span data-zh="">生成式模型逐 token 输出，每一步选的是「按当前上下文最可能」的那个。这个目标让句子通顺，却不要求每个断言有出处。</span><span data-en="">A generative model emits token by token, choosing what is most likely given the current context. That goal makes sentences flow; it does not require every claim to have a source.</span></p><p><span data-zh="">所以语气越笃定，越容易让人放松警惕。把「说得顺」当成「说得对」，是新手最常踩的坑。</span><span data-en="">That is why a confident tone lowers our guard. Mistaking smooth wording for a correct answer is the most common beginner trap.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条句子逐 token 生成，每个 token 上方冒出概率气泡。</span><span data-en="">A sentence grows token by token, with probability bubbles above each token.</span></p><code><span data-zh="">最可能 ≠ 最正确</span><span data-en="">most likely ≠ most correct</span></code></div>
     </section>
     <section class="chapter" id="s1">
       <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">第一类：知识截止</span><span data-en="">Type one: knowledge cutoff</span></h2></header>
       <div class="ch-body"><p><span data-zh="">训练数据有时间边界。边界之后发生的任命、产品价格、法规变更，模型不会自动知道。问到这些，它可能用边界前的旧信息作答，语气依然很肯定。</span><span data-en="">Training data has a time boundary. Appointments, prices and rule changes after it are not automatically known. Asked about them, the model may answer from older information with full confidence.</span></p><p><span data-zh="">核对动作很简单：凡是「现在是谁、现在多少钱、现在规不规矩」的问题，都去原始来源看日期，不要让模型凭记忆回答。</span><span data-en="">The check is simple: for anything about who, how much or what is allowed now, go to an original source and look at the date. Do not let memory stand in.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条时间轴，训练数据到某点为止，之后是空白 Region。</span><span data-en="">A timeline: training data stops at a point, the region after it is blank.</span></p><code><span data-zh="">问「现在」，先查日期</span><span data-en="">ask “now”? check the date</span></code></div>
     </section>
     <section class="chapter" id="s2">
       <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">第二类：幻觉</span><span data-en="">Type two: hallucination</span></h2></header>
       <div class="ch-body"><p><span data-zh="">资料里没有答案，但它还是补出一个说法：编造书名、论文作者、法条编号、具体数字。这类内容最容易骗过人，因为细节看起来很完整。</span><span data-en="">When the sources lack an answer, it may still produce one: a book title, a paper author, a clause number, a precise figure. Such details look complete, which is exactly why they fool people.</span></p><p><span data-zh="">核对动作是追到原始出处：论文看标题和作者是否真的存在，法条看编号和内容是否对得上，数字看统计口径和发布日期。查不到出处，就不要用。</span><span data-en="">The check is to chase the original: does the paper title and author exist, does the clause number match its text, do the figures match their definition and date? If you cannot find the source, do not use the claim.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个答案卡被放大镜照出虚构的书名和编号。</span><span data-en="">A magnifier reveals an invented book title and number on an answer card.</span></p><code><span data-zh="">细节完整 ≠ 出处真实</span><span data-en="">detailed ≠ sourced</span></code></div>
     </section>
     <section class="chapter" id="s3">
       <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">第三类：缺工具或没给资料</span><span data-en="">Type three: no tool or no source</span></h2></header>
       <div class="ch-body"><p><span data-zh="">长乘法、日期推算、实时数据这类任务，模型没有计算器或检索工具时只能靠语言模式估算。它给出的数字可能位数都对，结果却错。</span><span data-en="">For long multiplication, date arithmetic or live data, a model without a calculator or retrieval tool can only estimate from language patterns. The digits may look right while the result is wrong.</span></p><p><span data-zh="">核对动作是换工具，而不是换措辞：让代码执行计算，让检索返回原文，再把结果交给模型组织语言。</span><span data-en="">The fix is a different tool, not different wording: let code do the arithmetic, let retrieval return the text, then let the model organise the answer.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">模型旁的计算器与检索框亮起，替换原来的手算气泡。</span><span data-en="">A calculator and a retrieval box light up beside the model, replacing a mental-math bubble.</span></p><code><span data-zh="">算不准就换工具</span><span data-en="">if arithmetic fails, change the tool</span></code></div>
     </section>
     <section class="chapter" id="s4">
       <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">三种错法的核对清单</span><span data-en="">A checklist for the three failure types</span></h2></header>
       <div class="ch-body"><p><span data-zh="">把三条动作记成一句话：问现在，看日期；见细节，找出处；要计算，用工具。任何一条被跳过，答案就只能当草稿。</span><span data-en="">Reduce the three to one line: for “now”, check the date; for detail, find the source; for arithmetic, use a tool. Skip any one and the answer is only a draft.</span></p><p><span data-zh="">你不需要怀疑每一句话，但要知道哪些句子属于高风险区：具体数字、专有名词、时间、引文和承诺。</span><span data-en="">You do not need to doubt every sentence, but you should know the high-risk ones: specific numbers, proper names, dates, quotations and promises.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三行核对清单，每行前面一个勾选框。</span><span data-en="">A three-line checklist, each line with a checkbox.</span></p><code><span data-zh="">日期 / 出处 / 工具</span><span data-en="">date / source / tool</span></code></div>
     </section>
     <section class="chapter" id="s5">
       <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">这才轮到检索</span><span data-en="">Then retrieval comes in</span></h2></header>
       <div class="ch-body"><p><span data-zh="">前三类问题里，有一类可以直接靠接资料缓解：模型看不到你的私有文档、也看不到刚发布的新闻。下一课讲检索怎么把外部资料送进窗口。</span><span data-en="">One class of problems can be eased by connecting sources: the model cannot see your private documents or a just-published story. Next: how retrieval puts outside material into the window.</span></p><p><span data-zh="">但检索不消除幻觉，它只是给出可核对的材料。核对动作仍然要做。</span><span data-en="">Retrieval does not remove hallucination; it supplies material that can be checked. The checking still has to happen.</span></p></div>
+      
       <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一摞文档通过一个漏斗进入模型窗口。</span><span data-en="">A stack of documents passes through a funnel into the model&#39;s window.</span></p><code><span data-zh="">下一课：联网和检索怎么把资料接进来</span><span data-en="">Next: how retrieval brings sources in</span></code></div>
     </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2>
-      <div class="mis-grid"><div class="mis">
+      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
     <div class="mis-no"><b>× <span data-zh="">它答得这么具体，肯定查过资料。</span><span data-en="">It gave such a specific answer, so it must have checked a source.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">具体只说明语言模型生成了细节，不代表有来源。细节恰是幻觉最容易藏身的地方。</span><span data-en="">Specificity only means detail was generated; it does not imply a source. Detail is where hallucination hides best.</span></p></div>
   </div><div class="mis">
@@ -250,13 +268,10 @@
     <div class="mis-no"><b>× <span data-zh="">幻觉是程序崩溃，属于异常。</span><span data-en="">Hallucination is a crash, an abnormal state.</span></b></div>
     <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它来自生成机制本身，是可预期的行为，需要靠流程和工具约束。</span><span data-en="">It comes from the generation mechanism itself and is expected behaviour; it needs process and tooling constraints.</span></p></div>
   </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2>
-      <div class="summary-box"><ul><li>它优化的是「像不像」，不是「对不对」。</li><li>问现在就看日期，见细节就找出处，要计算就用工具。</li><li>检索提供材料，不替你完成核对。</li></ul></div>
+      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>它优化的是「像不像」，不是「对不对」。</li><li>问现在就看日期，见细节就找出处，要计算就用工具。</li><li>检索提供材料，不替你完成核对。</li></ul></div>
       
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/guide/%E5%AE%83%E8%AF%B4%E5%BE%97%E7%AC%83%E5%AE%9A%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AF%E4%BF%A1/"><span data-zh="">指南：它说得笃定，所以可信</span><span data-en="">Guide: it sounds certain, so it must be right</span></a></li><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/"><span data-zh="">术语：幻觉的成因</span><span data-en="">Term: causes of hallucination</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2>
-      <ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89/" rel="noopener"><span data-zh="">站内术语：幻觉</span><span data-en="">Internal term: hallucination</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/" rel="noopener"><span data-zh="">站内术语：知识截止</span><span data-en="">Internal term: knowledge cutoff</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/%E5%AE%83%E8%AF%B4%E5%BE%97%E7%AC%83%E5%AE%9A%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AF%E4%BF%A1/" rel="noopener"><span data-zh="">站内指南：它说得笃定，所以可信</span><span data-en="">Internal guide: it sounds certain, so it must be right</span></a><small>学 AI · internal</small></li></ul>
+      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E5%AE%83%E8%AF%B4%E5%BE%97%E7%AC%83%E5%AE%9A%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AF%E4%BF%A1/"><span data-zh="">指南：它说得笃定，所以可信</span><span data-en="">Guide: it sounds certain, so it must be right</span></a></li><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/"><span data-zh="">术语：幻觉的成因</span><span data-en="">Term: causes of hallucination</span></a></li></ul>
+      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89/" rel="noopener"><span data-zh="">站内术语：幻觉</span><span data-en="">Internal term: hallucination</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/" rel="noopener"><span data-zh="">站内术语：知识截止</span><span data-en="">Internal term: knowledge cutoff</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/%E5%AE%83%E8%AF%B4%E5%BE%97%E7%AC%83%E5%AE%9A%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AF%E4%BF%A1/" rel="noopener"><span data-zh="">站内指南：它说得笃定，所以可信</span><span data-en="">Internal guide: it sounds certain, so it must be right</span></a><small>学 AI · internal</small></li></ul>
       <div class="lesson-nav">
     <a href="../entry-checkpoint/"><span>← 上一课</span><b>进门自测：十道题分清概念</b></a>
     <a class="next" href="../retrieval-and-rag/"><span>下一课 →</span><b>联网和检索怎么把资料接进来</b></a>
@@ -270,7 +285,7 @@
       <div class="rail-card">
         <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
         <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 24</div>
+        <div class="progress-label" data-progress-label>0 / 159</div>
         <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
       </div>
     </aside>
@@ -296,6 +311,7 @@
 (function(){
   var root=document.documentElement;
   var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
+  var TOTAL=159;
   function setAttr(sel,attr,prefix){
     document.querySelectorAll(sel).forEach(function(el){
       var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
@@ -335,10 +351,10 @@
       el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
     });
     document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=(d.length/24*100)+'%';
+      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
     });
     document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / 24';
+      el.textContent=d.length+' / '+TOTAL;
     });
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
